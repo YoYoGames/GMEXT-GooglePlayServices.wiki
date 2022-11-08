@@ -42,7 +42,8 @@
 # GooglePlayServices_Leaderboard_LoadPlayerCenteredScores
 
   Asynchronously load the player-centered page of scores for a given leaderboard. If the player does not have a score on this leaderboard, this call will return the first page instead.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -128,7 +129,8 @@ if(async_load[?"type"] == "GooglePlayServices_Leaderboard_LoadPlayerCenteredScor
 # GooglePlayServices_Leaderboard_LoadTopScores
 
   Asynchronously load the top page of scores for a given leaderboard.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -293,7 +295,8 @@ GooglePlayServices_Leaderboard_Show()
 # GooglePlayServices_Leaderboard_SubmitScore
 
   This function requests the Google Play Services API to submit a score to the given leaderboard.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
