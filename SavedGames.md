@@ -38,7 +38,8 @@
 # GooglePlayServices_SavedGames_CommitAndClose
 
   This function requests the Google Play Services API to commit data to a given save slot. The unique identifier of the slot needs to exist meaning that this function will only update already existing files (see [GooglePlayServices_SavedGames_CommitNew](#New_Topic2) for creating new ones) but the `description`, `data` and `coverPath` can be changed if needed.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -107,7 +108,8 @@ if(async_load[? "type"] == "GooglePlayServices_SavedGames_CommitAndClose")
 # GooglePlayServices_SavedGames_CommitNew
 
   This function requests the Google Play Services API to commit data to a given save slot. This function will create a new slot, if you want to update an already existing slot use the [GooglePlayServices_SavedGames_CommitAndClose](#GooglePlayServices_SavedGames_CommitAndClose) function.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -181,7 +183,8 @@ if(async_load[? "type"] == "GooglePlayServices_SavedGames_CommitNew")
 # GooglePlayServices_SavedGames_Delete
 
   This function requests the Google Play Services API to delete a given save slot given its unique identifier.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -247,7 +250,8 @@ if(async_load[? "type"] == "GooglePlayServices_SavedGames_Delete")
 # GooglePlayServices_SavedGames_DiscardAndClose
 
   This function requests the Google Play Services API to discard changes and close the currently opened save slot.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -313,7 +317,8 @@ if(async_load[? "type"] == "GooglePlayServices_SavedGames_DiscardAndClose")
 # GooglePlayServices_SavedGames_Load
 
   This function requests the Google Play Services API to query all the save slot metadata of the currently signed-in user.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -382,7 +387,8 @@ if(async_load[? "type"] == "GooglePlayServices_SavedGames_Load")
 # GooglePlayServices_SavedGames_Open
 
   This function requests the Google Play Services API to open a given save slot given its unique name identifier.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
