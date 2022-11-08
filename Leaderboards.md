@@ -264,7 +264,7 @@ GooglePlayServices_Leaderboard_Show(leaderboardId);
 **Syntax:**
 
 ```gml
-GooglePlayServices_Leaderboard_Show()
+GooglePlayServices_Leaderboard_ShowAll()
 ```
 
 <br>
@@ -280,7 +280,7 @@ N/A
 **Example:**
 
 ```gml
-GooglePlayServices_Leaderboard_Show()
+GooglePlayServices_Leaderboard_ShowAll()
 ```
   The code above will trigger the leaderboard overlay of all the available leaderboards for this game.
 
