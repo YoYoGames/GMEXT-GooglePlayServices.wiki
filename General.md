@@ -129,7 +129,7 @@ bool
 ```gml
 if(GooglePlayServices_IsAvailable())
 {
-    show_debug_message(GooglePlayServices Available)
+    show_debug_message("GooglePlayServices Available")
     //Do something
 }
 ```
