@@ -32,7 +32,8 @@
 # GooglePlayServices_Player_Current
 
   This function queries the Google Play server for information on the current signed-in player.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -115,7 +116,8 @@ if(async_load[? "type"] == "GooglePlayServices_Player_Current")
 # GooglePlayServices_Player_CurrentID
 
   This function queries the Google Play server for information on the current player&#39;s unique id.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -179,7 +181,8 @@ if(async_load[? "type"] == "GooglePlayServices_Player_CurrentID")
 # GooglePlayServices_PlayerStats_LoadPlayerStats
 
   This function queries the Google Play server for a lot of statistical values regarding the logged in player.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
