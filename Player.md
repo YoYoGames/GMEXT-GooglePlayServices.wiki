@@ -11,7 +11,7 @@
 
   The following functions are provided for working with player data:
 
-* [GooglePlayServices_Player_Current](#New_Topic3)
+* [GooglePlayServices_Player_Current](#GooglePlayServices_Player_Current)
 * [GooglePlayServices_Player_CurrentID](#GooglePlayServices_Player_CurrentID)
 * [GooglePlayServices_PlayerStats_LoadPlayerStats](#GooglePlayServices_PlayerStats_LoadPlayerStats)
 
