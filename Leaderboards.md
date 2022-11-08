@@ -12,7 +12,7 @@
   The following functions are provided for working with leaderboards:
 
 * [GooglePlayServices_Leaderboard_LoadPlayerCenteredScores](#GooglePlayServices_Leaderboard_LoadPlayerCenteredScores)
-* [GooglePlayServices_Leaderboard_LoadTopScores](#New_Topic5)
+* [GooglePlayServices_Leaderboard_LoadTopScores](#GooglePlayServices_Leaderboard_LoadTopScores)
 * [GooglePlayServices_Leaderboard_Show](#GooglePlayServices_Leaderboard_Show)
 * [GooglePlayServices_Leaderboard_ShowAll](#GooglePlayServices_Leaderboard_ShowAll)
 * [GooglePlayServices_Leaderboard_SubmitScore](#GooglePlayServices_Leaderboard_SubmitScore)
