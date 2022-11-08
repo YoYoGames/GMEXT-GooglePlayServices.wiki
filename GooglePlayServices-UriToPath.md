@@ -5,7 +5,8 @@
 # GooglePlayServices_UriToPath
 
   Some of the functions callbacks in this API return URIs (unique resource identifiers). However if you need to open these files or load them as images (using the [sprite_add](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) function) it is necessary to convert these URIs into paths. This function requests the Google Play Services API for the path to a given URI.
-  The function will return a request identifier that can be used to catch the triggered [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when the function finished executing the task.
+  
+The function will return a request identifier that can be used to catch the triggered [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when the function finished executing the task.
 
 <br>
 
