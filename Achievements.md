@@ -42,7 +42,8 @@
 # GooglePlayServices_Achievements_GetStatus
 
   This function requests the Google Play Services API to query the status of the achievements for the current player.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -133,7 +134,8 @@ if(async_load[?"type"] == "GooglePlayServices_Achievements_GetStatus")
 # GooglePlayServices_Achievements_Increment
 
   This function requests the Google Play Services API to increment the achievement progress by a given amount of steps. Incremental achievements require a specific amount of steps before they are set as complete. You can also set the steps to a specific value using [GooglePlayServices_Achievements_SetSteps](#GooglePlayServices_Achievements_SetSteps).
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -199,7 +201,8 @@ if(async_load[?"success")
 # GooglePlayServices_Achievements_Reveal
 
   This function requests the Google Play Services API to change the state of a given achievement to **revealed** ([AchievementState](#AchievementState)) for the currently signed in player.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -264,7 +267,8 @@ if(async_load[?"success")
 # GooglePlayServices_Achievements_SetSteps
 
   This function requests the Google Play Services API to set the achievement progress to a given amount of steps. Incremental achievements require a specific amount of steps before they are set as complete. You can also increment the steps by a given amount using [GooglePlayServices_Achievements_Increment](#GooglePlayServices_Achievements_Increment).
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
@@ -367,7 +371,8 @@ GooglePlayServices_Achievements_Show()
 # GooglePlayServices_Achievements_Unlock
 
   This function requests the Google Play Services API to unlock ([AchievementState](#AchievementState)) the given achievement for the currently signed in player.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 <br>
 
