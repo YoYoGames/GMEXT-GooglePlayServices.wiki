@@ -221,7 +221,8 @@ if(async_load[? "type"] == "GooglePlayServices_RequestServerSideAccess")
 # GooglePlayServices_SignIn
 
   Manually requests that your game sign in with Play Games Services.
-  The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
+  
+The function will not return any value but it will create a request that will trigger an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) callback when it is ready.
 
 > **:information_source: NOTE**
 >
