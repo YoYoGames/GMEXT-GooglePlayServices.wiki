@@ -14,11 +14,11 @@
   The following functions are provided for working with saved games:
 
 * [GooglePlayServices_SavedGames_CommitAndClose](#GooglePlayServices_SavedGames_CommitAndClose)
-* [GooglePlayServices_SavedGames_CommitNew](#New_Topic2)
+* [GooglePlayServices_SavedGames_CommitNew](#GooglePlayServices_SavedGames_CommitNew)
 * [GooglePlayServices_SavedGames_Delete](#GooglePlayServices_SavedGames_Delete)
 * [GooglePlayServices_SavedGames_DiscardAndClose](#GooglePlayServices_SavedGames_DiscardAndClose)
-* [GooglePlayServices_SavedGames_Load](#New_Topic)
-* [GooglePlayServices_SavedGames_Open](#New_Topic1)
+* [GooglePlayServices_SavedGames_Load](#GooglePlayServices_SavedGames_Load)
+* [GooglePlayServices_SavedGames_Open](#GooglePlayServices_SavedGames_Open)
 * [GooglePlayServices_SavedGames_ShowSavedGamesUI](#GooglePlayServices_SavedGames_ShowSavedGamesUI)
 
 ## Structures
