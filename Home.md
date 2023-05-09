@@ -9,6 +9,7 @@ This is the GooglePlayServices extension and it provides the developers with a s
 This section hosts the guides to get you up and running.
 
 * [Extension Setup](extension_setup)
+* [Google Setup](google_setup)
 
 ## Modules
 
