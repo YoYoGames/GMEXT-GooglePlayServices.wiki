@@ -97,7 +97,7 @@ if(async_load[?"type"] == "GooglePlayServices_Achievements_GetStatus")
         ins.name = struct.name
         ins.revealedImage = struct.revealedImage
         ins.state = struct.state
-     ins.typeAchievement = struct.typeAchievement
+        ins.typeAchievement = struct.typeAchievement
         ins.unlockedImage = struct.unlockedImage
         ins.xpValue = struct.xpValue
 
