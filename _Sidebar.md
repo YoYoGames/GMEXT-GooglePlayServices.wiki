@@ -1,11 +1,15 @@
-* ### [Google Play Services](Home)
-* ### [Guides](#)
-  * ### [Google Setup](google_setup)
-  * ### [Extensions Setup](extension_setup)
-* ### [Modules](#)
-  * ### [General](General)
-  * ### [Player](Player)
-  * ### [Achievements](Achievements)
-  * ### [Leaderboards](Leaderboards)
-  * ### [SavedGames](SavedGames)
-  * ### [Utilities](utilities)
+## [Google Play Services](home)
+
+### Guides
+
+ * [Google Setup](google_setup)
+ * [Extension Setup](extension_setup)
+
+### Modules
+
+ * [General](general)
+ * [Player](player)
+ * [Achievements](achievements)
+ * [Leaderboards](leaderboards)
+ * [SavedGames](savedgames)
+ * [Utilities](utilities)
