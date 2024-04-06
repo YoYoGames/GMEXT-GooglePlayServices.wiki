@@ -38,37 +38,37 @@ The following structurs are used as output values from the function calls to the
 
 This function requests the Google Play Services API to query the status of the achievements for the current player.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Achievements_GetStatus(forceReload)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|forceReload|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Should we force reload the achievements status.|
+|forceReload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Should we force reload the achievements status.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_GetStatus"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|data|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [AchievementStatusJSON](achievements#achievementstatusjson). This string can be parsed into a struct with the function [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_GetStatus"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [AchievementStatusJSON](achievements#achievementstatusjson). This string can be parsed into a struct with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
 
 <br>
 
@@ -77,7 +77,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Achievements_GetStatus(achievementId);
 ```
-The code sample above will initialize the status querie for all the available achievements. The result can then be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above will initialize the status querie for all the available achievements. The result can then be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Achievements_GetStatus")
 {
@@ -111,7 +111,7 @@ if(async_load[?"type"] == "GooglePlayServices_Achievements_GetStatus")
     }
 }
 ```
-The code above shows a way of reading the returned data using the function [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
+The code above shows a way of reading the returned data using the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
 
 <br>
 
@@ -125,39 +125,39 @@ The code above shows a way of reading the returned data using the function [json
 
 This function requests the Google Play Services API to increment the achievement progress by a given amount of steps. Incremental achievements require a specific amount of steps before they are set as complete. You can also set the steps to a specific value using [GooglePlayServices_Achievements_SetSteps](achievements#googleplayservices_achievements_setsteps).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Achievements_Increment(achievementId, steps)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|achievementId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
-|steps|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount of steps to increment by|
+|achievementId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
+|steps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount of steps to increment by|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Increment"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Increment"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
 
 <br>
 
@@ -166,10 +166,10 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Achievements_Increment(achievementId, 1);
 ```
-The code sample above will increment the number of steps for the specified acheivement by 1. The result can be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
+The code sample above will increment the number of steps for the specified acheivement by 1. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Achievements_Increment")
-if(async_load[?"success")
+if(async_load[?"success"])
 {
     //Done, let's continue
 }
@@ -188,38 +188,38 @@ The code above checks if the task was successful. This sample is taken from the 
 
 This function requests the Google Play Services API to change the state of a given achievement to **revealed** ([AchievementState](achievements#achievementstate)) for the currently signed in player.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Achievements_Reveal(achievementId)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|achievementId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
+|achievementId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Reveal"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Reveal"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
 
 <br>
 
@@ -228,10 +228,10 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Achievements_Reveal(achievementId);
 ```
-The code sample above will set the state of the specified acheivement to revealed. The result can be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
+The code sample above will set the state of the specified acheivement to revealed. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Achievements_Reveal")
-if(async_load[?"success")
+if(async_load[?"success"])
 {
     //Done, let's continue
 }
@@ -250,13 +250,13 @@ The code above checks if the task was successful. This sample is taken from the 
 
 This function requests the Google Play Services API to set the achievement progress to a given amount of steps. Incremental achievements require a specific amount of steps before they are set as complete. You can also increment the steps by a given amount using [GooglePlayServices_Achievements_Increment](achievements#googleplayservices_achievements_increment).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Achievements_SetSteps()
 > ```
 
@@ -264,20 +264,20 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_SetSteps"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_SetSteps"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
 
 <br>
 
@@ -286,10 +286,10 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Achievements_SetSteps(achievementId,1);
 ```
-The code sample above will set the number of steps for the specified acheivement to 1. The result can be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
+The code sample above will set the number of steps for the specified acheivement to 1. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Achievements_SetSteps")
-if(async_load[?"success")
+if(async_load[?"success"])
 {
     //Done, let's continue
 }
@@ -312,7 +312,7 @@ This function will call the Google Play Services achievement overlay with all yo
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Achievements_Show()
 > ```
 
@@ -343,38 +343,38 @@ The code above will trigger the achievement overlay.
 
 This function requests the Google Play Services API to unlock ([AchievementState](achievements#achievementstate)) the given achievement for the currently signed in player.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Achievements_Unlock(achievementId)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|achievementId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
+|achievementId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Unlock"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Unlock"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
 
 <br>
 
@@ -383,10 +383,10 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Achievements_Unlock(achievementId);
 ```
-The code sample above will set the state of the specified acheivement to unlocked. The result can be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
+The code sample above will set the state of the specified acheivement to unlocked. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Achievements_Unlock")
-if(async_load[?"success")
+if(async_load[?"success"])
 {
     //Done, let's continue
 }
@@ -452,18 +452,18 @@ Represents an achievement and its associated metadata.
 
 |Member|Type|Description|
 |----|----|----|
-|id|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of this achievement.|
-|name|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of this achievement.|
-|description|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description for this achievement.|
+|id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of this achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of this achievement.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description for this achievement.|
 |state|[AchievementState](achievements#achievementstate)|The AchievementState of the achievement.|
 |typeAchievement|[AchievementType](achievements#achievementtype)|The AchievementType of the achievement.|
-|xpValue|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The XP value of this achievement.|
-|lastUpdatedTimestamp|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The timestamp (in millseconds since epoch) at which this achievement was last updated.|
-|revealedImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI string that can be used to load the achievement's revealed image icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the achievement has no revealed image.|
-|unlockedImage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI string that can be used to load the achievement's unlocked image icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the achievement has no revealed image.|
-|currentSteps|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of steps this user has gone toward unlocking this achievement. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
-|formattedCurrentSteps|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The number of steps this user has gone toward unlocking this achievement (formatted for the user's locale). Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
-|totalSteps|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of steps necessary to unlock this achievement. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
-|formattedTotalSteps|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The total number of steps necessary to unlock this achievement, formatted for the user's locale. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
+|xpValue|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The XP value of this achievement.|
+|lastUpdatedTimestamp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The timestamp (in millseconds since epoch) at which this achievement was last updated.|
+|revealedImage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI string that can be used to load the achievement's revealed image icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the achievement has no revealed image.|
+|unlockedImage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI string that can be used to load the achievement's unlocked image icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the achievement has no revealed image.|
+|currentSteps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of steps this user has gone toward unlocking this achievement. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
+|formattedCurrentSteps|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The number of steps this user has gone toward unlocking this achievement (formatted for the user's locale). Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
+|totalSteps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of steps necessary to unlock this achievement. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
+|formattedTotalSteps|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The total number of steps necessary to unlock this achievement, formatted for the user's locale. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
 
 <br>

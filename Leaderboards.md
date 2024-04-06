@@ -39,41 +39,41 @@ The following structures are used as output values from the function calls to th
 
 Asynchronously load the player-centered page of scores for a given leaderboard. If the player does not have a score on this leaderboard, this call will return the first page instead.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Leaderboard_LoadPlayerCenteredScores(leaderboardId, span, collection, maxResults, forceReload)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|leaderboardId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
+|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
 |span|[LeaderboardTimeSpan](leaderboards#leaderboardtimespan)|The time span to retrieve data for.|
 |collection|[LeaderboardCollection](leaderboards#leaderboardcollection)|he collection to retrieve scores for|
-|maxResults|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to fetch per page. Must be between 1 and 25.|
-|forceReload|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|If true, this call will clear any locally cached data and attempt to fetch the latest data from the server. This would commonly be used for something like a user-initiated refresh. Normally, this should be set to false to gain advantages of data caching.|
+|maxResults|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to fetch per page. Must be between 1 and 25.|
+|forceReload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If true, this call will clear any locally cached data and attempt to fetch the latest data from the server. This would commonly be used for something like a user-initiated refresh. Normally, this should be set to false to gain advantages of data caching.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_LoadPlayerCenteredScores"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|data|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [LeaderboardEntryJSON](leaderboards#leaderboardentryjson). This string can be parsed into an array with the function [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_LoadPlayerCenteredScores"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [LeaderboardEntryJSON](leaderboards#leaderboardentryjson). This string can be parsed into an array with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
 
 <br>
 
@@ -82,7 +82,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Leaderboard_LoadPlayerCenteredScores(Leaderboard1, Leaderboard_TIME_SPAN_ALL_TIME, Leaderboard_COLLECTION_PUBLIC, 5, true)
 ```
-The code sample above will start a query for player centered leaderboard entries. The results can be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above will start a query for player centered leaderboard entries. The results can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Leaderboard_LoadPlayerCenteredScores")
 {
@@ -107,7 +107,7 @@ if(async_load[?"type"] == "GooglePlayServices_Leaderboard_LoadPlayerCenteredScor
     }
 }
 ```
-The code above shows a way of reading the returned data using the function [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
+The code above shows a way of reading the returned data using the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
 
 <br>
 
@@ -121,41 +121,41 @@ The code above shows a way of reading the returned data using the function [json
 
 Asynchronously load the top page of scores for a given leaderboard.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Leaderboard_LoadTopScores(leaderboardId, span, collection, maxResults, forceReload)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|leaderboardId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
+|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
 |span|[LeaderboardTimeSpan](leaderboards#leaderboardtimespan)|The time span to retrieve data for.|
 |collection|[LeaderboardCollection](leaderboards#leaderboardcollection)|he collection to retrieve scores for|
-|maxResults|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to fetch per page. Must be between 1 and 25.|
-|forceReload|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|If true, this call will clear any locally cached data and attempt to fetch the latest data from the server. This would commonly be used for something like a user-initiated refresh. Normally, this should be set to false to gain advantages of data caching.|
+|maxResults|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to fetch per page. Must be between 1 and 25.|
+|forceReload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If true, this call will clear any locally cached data and attempt to fetch the latest data from the server. This would commonly be used for something like a user-initiated refresh. Normally, this should be set to false to gain advantages of data caching.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_LoadTopScores"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|data|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [LeaderboardEntryJSON](leaderboards#leaderboardentryjson). This string can be parsed into an array with the function [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_LoadTopScores"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [LeaderboardEntryJSON](leaderboards#leaderboardentryjson). This string can be parsed into an array with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
 
 <br>
 
@@ -164,7 +164,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Leaderboard_LoadTopScores(Leaderboard1, Leaderboard_TIME_SPAN_ALL_TIME, Leaderboard_COLLECTION_PUBLIC, 5, true)
 ```
-The code sample above will start a query for top scores leaderboard entries. The results can be caught inside a [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above will start a query for top scores leaderboard entries. The results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Leaderboard_LoadTopScores")
 {
@@ -189,7 +189,7 @@ if(async_load[?"type"] == "GooglePlayServices_Leaderboard_LoadTopScores")
     }
 }
 ```
-The code above shows a way of reading the returned data using the function [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
+The code above shows a way of reading the returned data using the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
 
 <br>
 
@@ -207,13 +207,13 @@ This function will call the Google Play Services overlay for a specific leaderbo
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Leaderboard_Show(leaderboardId)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|leaderboardId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
+|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
 
 <br>
 
@@ -246,7 +246,7 @@ This function will call the general Google Play Services leaderboards overlay. H
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Leaderboard_ShowAll()
 > ```
 
@@ -277,43 +277,43 @@ The code above will trigger the leaderboard overlay of all the available leaderb
 
 This function requests the Google Play Services API to submit a score to the given leaderboard.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_Leaderboard_SubmitScore(leaderboardId, score, scoreTag)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|leaderboardId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
-|score|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to be submitted to the leaderboard (remember that only the highest score value is displayed in the leaderboard).|
-|scoreTag|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A tag that will be added to the value being submitted to the leaderboard (note that this value is required, if you don't want to set a tag use an empty string).|
+|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to be submitted to the leaderboard (remember that only the highest score value is displayed in the leaderboard).|
+|scoreTag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A tag that will be added to the value being submitted to the leaderboard (note that this value is required, if you don't want to set a tag use an empty string).|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_SubmitScore"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|leaderboardId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the leaderboard.|
-|score|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The submitted score.|
-|scoreTag|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag for the current submission.|
-|report|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of [LeaderboardReportJSON](leaderboards#leaderboardreportjson). This string can be parsed into a struct with the function [json_parse](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). Only available if the task succeeds.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_SubmitScore"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the leaderboard.|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The submitted score.|
+|scoreTag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag for the current submission.|
+|report|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of [LeaderboardReportJSON](leaderboards#leaderboardreportjson). This string can be parsed into a struct with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). Only available if the task succeeds.|
 
 <br>
 
@@ -322,7 +322,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_Leaderboard_SubmitScore(leaderId, 100, "archer");
 ```
-The code sample above will submit a new score to the leaderboard with a specific tag (&quot;archer&quot;). The result can be caught inside a [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
+The code sample above will submit a new score to the leaderboard with a specific tag (&quot;archer&quot;). The result can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
 ```gml
 if(async_load[?"type"] == "GooglePlayServices_Leaderboard_SubmitScore")
 if(async_load[?"success")
@@ -393,14 +393,14 @@ Represents a score and its associated metadata.
 
 |Member|Type|Description|
 |----|----|----|
-|displayRank|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A formatted string to display for this rank. This handles appropriate localization and formatting.|
-|displayScore|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A formatted string to display for this score. The details of the formatting are specified by the developer in their dev console.|
-|rank|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The rank returned from the server for this score. Note that this may not be exact and that multiple scores can have identical ranks. Lower ranks indicate a better score, with rank 1 being the best score on the board.|
-|rawScore|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score value.|
+|displayRank|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A formatted string to display for this rank. This handles appropriate localization and formatting.|
+|displayScore|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A formatted string to display for this score. The details of the formatting are specified by the developer in their dev console.|
+|rank|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The rank returned from the server for this score. Note that this may not be exact and that multiple scores can have identical ranks. Lower ranks indicate a better score, with rank 1 being the best score on the board.|
+|rawScore|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score value.|
 |scoreHolder|[PlayerJSON](player#playerjson)|A struct of PlayerJSON.|
-|scoreHolderDisplayName|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the player that scored this particular score.|
-|scoreHolderHiResImageUri|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI of the hi-res image to display for the player who scored this score (you can later convert the uri to a local path using the [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)).|
-|scoreHolderIconImageUri|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI of the icon image to display for the player who scored this score (you can later convert the uri to a local path using the [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)).|
+|scoreHolderDisplayName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the player that scored this particular score.|
+|scoreHolderHiResImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI of the hi-res image to display for the player who scored this score (you can later convert the uri to a local path using the [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)).|
+|scoreHolderIconImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI of the icon image to display for the player who scored this score (you can later convert the uri to a local path using the [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)).|
 
 <br>
 
@@ -438,8 +438,8 @@ This struct is referenced by the following structs:
 
 |Member|Type|Description|
 |----|----|----|
-|isNewBest|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this score is a new best.|
-|score|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The score submitted to the server.|
-|scoreTag|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag used the submittion of the achievement.|
+|isNewBest|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this score is a new best.|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score submitted to the server.|
+|scoreTag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag used the submittion of the achievement.|
 
 <br>

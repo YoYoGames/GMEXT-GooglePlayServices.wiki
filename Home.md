@@ -8,17 +8,17 @@ This is the GooglePlayServices extension and it provides the developers with a s
 
 This section hosts the guides to get you up and running.
 
-* [Extension Setup](extension_setup)
 * [Google Setup](google_setup)
+* [Extension Setup](extension_setup)
 
 ## Modules
 
 The following are the available modules from the GooglePlayServices API:
 
-* [Achievements](achievements)
 * [General](general)
-* [Leaderboards](leaderboards)
 * [Player](player)
+* [Achievements](achievements)
+* [Leaderboards](leaderboards)
 * [SavedGames](savedgames)
 * [Utilities](utilities)
 

@@ -34,40 +34,40 @@ The following structurs are used as output values from the function calls to the
 
 This function requests the Google Play Services API to commit data to a given save slot. The unique identifier of the slot needs to exist meaning that this function will only update already existing files (see [GooglePlayServices_SavedGames_CommitNew](savedgames#googleplayservices_savedgames_commitnew) for creating new ones) but the `description`, `data` and `coverPath` can be changed if needed.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SavedGames_CommitAndClose(name, description, data, coverPath)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
-|description|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the current save slot.|
-|data|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string containing the data you want to save (note you can use json formatted string to store data).|
-|coverPath|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the image to be used as a save slot cover image.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the current save slot.|
+|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string containing the data you want to save (note you can use json formatted string to store data).|
+|coverPath|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the image to be used as a save slot cover image.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_CommitAndClose"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_CommitAndClose"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
 
 <br>
 
@@ -76,7 +76,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_SavedGames_CommitAndClose("slot_1", "Random Description....", json_stringify(struct), coverPath);
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_SavedGames_CommitAndClose")
 {
@@ -100,41 +100,41 @@ The code above matches the response against the correct event type and logs the 
 
 This function requests the Google Play Services API to commit data to a given save slot. This function will create a new slot, if you want to update an already existing slot use the [GooglePlayServices_SavedGames_CommitAndClose](savedgames#googleplayservices_savedgames_commitandclose) function.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SavedGames_CommitNew(name, description, data, coverPath)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
-|description|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the current save slot.|
-|data|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string containing the data you want to save (note you can use json formatted string to store data).|
-|coverPath|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the image to be used as a save slot cover image.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of the current save slot.|
+|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string containing the data you want to save (note you can use json formatted string to store data).|
+|coverPath|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the image to be used as a save slot cover image.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_CommitAndClose"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|snapshotMetadata|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of [SnapshotMetadataJSON](savedgames#snapshotmetadatajson). This string can be parsed into a struct with the function json_parse. Only available if the task succeeds.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_CommitAndClose"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|snapshotMetadata|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of [SnapshotMetadataJSON](savedgames#snapshotmetadatajson). This string can be parsed into a struct with the function json_parse. Only available if the task succeeds.|
 
 <br>
 
@@ -143,7 +143,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_SavedGames_CommitNew("slot_1", "Random Description....", json_stringify(struct), coverPath);
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_SavedGames_CommitNew")
 {
@@ -170,37 +170,37 @@ The code above matches the response against the correct event type and logs the 
 
 This function requests the Google Play Services API to delete a given save slot given its unique identifier.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SavedGames_Delete(name)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string "GooglePlayServices_SavedGames_Delete"|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string "GooglePlayServices_SavedGames_Delete"|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
 
 <br>
 
@@ -209,7 +209,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_SavedGames_Delete("slot_1");
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_SavedGames_Delete")
 {
@@ -233,37 +233,37 @@ The code above matches the response against the correct event type and logs the 
 
 This function requests the Google Play Services API to discard changes and close the currently opened save slot.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SavedGames_DiscardAndClose(name)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_DiscardAndClose"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_DiscardAndClose"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
 
 <br>
 
@@ -272,7 +272,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_SavedGames_DiscardAndClose("slot_1")
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_SavedGames_DiscardAndClose")
 {
@@ -296,38 +296,38 @@ The code above matches the response against the correct event type and logs the 
 
 This function requests the Google Play Services API to query all the save slot metadata of the currently signed-in user.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SavedGames_Load(forceReload)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|forceReload|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the current local cache should be cleared and a new fetch should be performed from the server.|
+|forceReload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the current local cache should be cleared and a new fetch should be performed from the server.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_Load"`|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|snapshots|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [SnapshotMetadataJSON](savedgames#snapshotmetadatajson). This string can be parsed into a struct with the function json_parse. Only available if the task succeeds.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_Load"`|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|snapshots|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [SnapshotMetadataJSON](savedgames#snapshotmetadatajson). This string can be parsed into a struct with the function json_parse. Only available if the task succeeds.|
 
 <br>
 
@@ -336,7 +336,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_SavedGames_Load(true)
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_SavedGames_Load")
 {
@@ -361,38 +361,38 @@ The code above matches the response against the correct event type and logs the 
 
 This function requests the Google Play Services API to open a given save slot given its unique name identifier.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SavedGames_Open(name)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the save game slot.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string "GooglePlayServices_SavedGames_Open"|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|data|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string previously saved to the Google Play Services. Only available if the task succeeds.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string "GooglePlayServices_SavedGames_Open"|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string previously saved to the Google Play Services. Only available if the task succeeds.|
 
 <br>
 
@@ -401,7 +401,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_SavedGames_Open("slot_1")
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_SavedGames_Open")
 if (!async_load[? "success"])
@@ -427,46 +427,46 @@ The code above matches the response against the correct event type and logs the 
 
 This function requests Google Play Services API to open the saved games UI overlay, giving you the ability to see, add (optional) and delete (optional) the save slots.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  This function will open an overlay the user can interact with, during this time there are some Async Social events that can be trigger depending on the actions performed by the user. Theses events are showed in the tables below.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SavedGames_ShowSavedGamesUI(title, add, delete, max)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|title|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The text to be used as the title of the overlay.|
-|add|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the **Add** slot button should be displayed.|
-|delete|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the **Delete** slot button should be displayed.|
-|max|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Sets the maximum amount of slots allowed. This can be useful to limit the number of saves you want the player to be able to create.|
+|title|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The text to be used as the title of the overlay.|
+|add|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the **Add** slot button should be displayed.|
+|delete|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the **Delete** slot button should be displayed.|
+|max|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Sets the maximum amount of slots allowed. This can be useful to limit the number of saves you want the player to be able to create.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 Triggered whenever an existing slot is selected
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_ShowSavedGamesUI_OnOpen"`.|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|snapshotMetadata|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of [SnapshotMetadataJSON](savedgames#snapshotmetadatajson). This string can be parsed into a struct with the function json_parse.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_ShowSavedGamesUI_OnOpen"`.|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|snapshotMetadata|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of [SnapshotMetadataJSON](savedgames#snapshotmetadatajson). This string can be parsed into a struct with the function json_parse.|
 
 <br>
 
@@ -474,8 +474,8 @@ Triggered whenever a new slot is created.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_ShowSavedGamesUI_OnNew"`.|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_ShowSavedGamesUI_OnNew"`.|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
 
 <br>
 
@@ -483,8 +483,8 @@ Triggered when the dialog is closed.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_ShowSavedGamesUI_OnClose"`.|
-|ind|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SavedGames_ShowSavedGamesUI_OnExit"`.|
+|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
 
 <br>
 
@@ -493,7 +493,7 @@ Triggered when the dialog is closed.
 ```gml
 GooglePlayServices_SavedGames_ShowSavedGamesUI("Save Point", true, true, 3)
 ```
-The code above will trigger the save games overlay with options to create/delete save slots and with a maximum number of 3 slots. From now on the triggered events can be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm), as follows:
+The code above will trigger the save games overlay with options to create/delete save slots and with a maximum number of 3 slots. From now on the triggered events can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm), as follows:
 ```gml
 switch(async_load[? "type"])
 {
@@ -530,16 +530,16 @@ Is a json formatted string that represents a snapshot and its associated metadat
 
 |Member|Type|Description|
 |----|----|----|
-|coverImageAspectRatio|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The aspect ratio of the cover image for this snapshot, if any.|
-|coverImageUri|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the snapshot's cover image (see GooglePlayServices_UriToPath). Not present if the metadata has no cover image.|
-|description|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of this snapshot.|
-|deviceName|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The name of the device that wrote this snapshot, if known.|
+|coverImageAspectRatio|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The aspect ratio of the cover image for this snapshot, if any.|
+|coverImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the snapshot's cover image (see GooglePlayServices_UriToPath). Not present if the metadata has no cover image.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of this snapshot.|
+|deviceName|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The name of the device that wrote this snapshot, if known.|
 |game|[GameJSON](general#gamejson)|A struct of GameJSON.|
-|lastModifiedTimestamp|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time this snapshot was modified, in millis since epoch.|
+|lastModifiedTimestamp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The last time this snapshot was modified, in millis since epoch.|
 |owner|[PlayerJSON](player#playerjson)|A struct of PlayerJSON.|
-|playedTime|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The played time of this snapshot in milliseconds.|
-|progressValue|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The progress value for this snapshot.|
-|uniqueName|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of this snapshot.|
-|hasChangePending|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates whether or not this snapshot has any changes pending that have not been uploaded to the server.|
+|playedTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The played time of this snapshot in milliseconds.|
+|progressValue|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The progress value for this snapshot.|
+|uniqueName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of this snapshot.|
+|hasChangePending|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates whether or not this snapshot has any changes pending that have not been uploaded to the server.|
 
 <br>

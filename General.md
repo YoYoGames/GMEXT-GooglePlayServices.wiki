@@ -29,13 +29,13 @@ The following structures are provided as response for some GooglePlayServices AP
 
 Queries the servers for the current authentication status.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_IsAuthenticated()
 > ```
 
@@ -43,19 +43,19 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_IsAuthenticated"`|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded|
-|isAuthenticated|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not player is authenticated|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_IsAuthenticated"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded|
+|isAuthenticated|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not player is authenticated|
 
 <br>
 
@@ -64,7 +64,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_IsAuthenticated()
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_IsAuthenticated")
 {
@@ -99,7 +99,7 @@ This function returns whether or not the user has GooglePlayServices installed i
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_IsAvailable()
 > ```
 
@@ -107,7 +107,7 @@ This function returns whether or not the user has GooglePlayServices installed i
 
 **Returns:**
 
-> [boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -138,38 +138,38 @@ When requested, an authorization code is returned that can be used by your serve
 
 If `forceRefreshToken` is `true`, when exchanging the authorization code, a refresh token will be returned in addition to the access token. The refresh token allows your server to request additional access tokens, allowing your server to continue accesses Play Games Services while the user is not actively playing your game. Refresh tokens are only generated for players that have auto sign-in setting enabled.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_RequestServerSideAccess(serverClientId, forceRefreshToken)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|serverClientId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The client ID of the server that will perform the authorization code flow exchange.|
-|forceRefreshToken|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, when the returned authorization code is exchanged, a refresh token will be included in addition to an access token.|
+|serverClientId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The client ID of the server that will perform the authorization code flow exchange.|
+|forceRefreshToken|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, when the returned authorization code is exchanged, a refresh token will be included in addition to an access token.|
 
 <br>
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_RequestServerSideAccess"`|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|authCode|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The authorization code|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_RequestServerSideAccess"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
+|authCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The authorization code|
 
 <br>
 
@@ -178,7 +178,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_RequestServerSideAccess()
 ```
-The code sample above requests for an authorization code that will allow server side access, the code can be caught inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above requests for an authorization code that will allow server side access, the code can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_RequestServerSideAccess")
 {
@@ -204,17 +204,17 @@ The code above matches the response against the correct event type and in case o
 
 Manually requests that your game sign in with Play Games Services.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
 >  A sign-in attempt will be made automatically when your game starts. Games will only need to manually request to sign in if the automatic sign-in attempt failed.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-> ```
+> ```gml
 > GooglePlayServices_SignIn()
 > ```
 
@@ -222,19 +222,19 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Returns:**
 
-> [real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SignIn"`|
-|success|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded|
-|isAuthenticated|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not player is authenticated|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SignIn"`|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded|
+|isAuthenticated|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not player is authenticated|
 
 <br>
 
@@ -243,7 +243,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 GooglePlayServices_SignIn()
 ```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 ```gml
 if(async_load[? "type"] == "GooglePlayServices_SignIn")
 {
@@ -282,19 +282,19 @@ This struct is referenced by the following structs:
 
 |Member|Type|Description|
 |----|----|----|
-|areSnapshotsEnabled|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this game supports snapshots.|
-|achievementTotalCount|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of achievements registered for this game.|
-|applicationId|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The application ID for this game.|
-|description|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of this game.|
-|developerName|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the developer of this game.|
-|displayName|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name for this game.|
-|featuredImageUri|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's featured (banner) image from Google Play (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no featured image.|
-|hiResImageUri|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's hi-res image (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no high-res image.|
-|iconImageUri|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no icon image.|
-|leaderboardCount|[real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of leaderboards registered for this game.|
-|primaryCategory|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The primary category of the game.|
-|secondaryCategory|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The secondary category of the game.|
-|themeColor|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The theme color for this game.|
-|gamepadSupport|[boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this game is marked as supporting gamepads.|
+|areSnapshotsEnabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this game supports snapshots.|
+|achievementTotalCount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of achievements registered for this game.|
+|applicationId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The application ID for this game.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of this game.|
+|developerName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the developer of this game.|
+|displayName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name for this game.|
+|featuredImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's featured (banner) image from Google Play (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no featured image.|
+|hiResImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's hi-res image (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no high-res image.|
+|iconImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no icon image.|
+|leaderboardCount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of leaderboards registered for this game.|
+|primaryCategory|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The primary category of the game.|
+|secondaryCategory|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The secondary category of the game.|
+|themeColor|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The theme color for this game.|
+|gamepadSupport|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this game is marked as supporting gamepads.|
 
 <br>
