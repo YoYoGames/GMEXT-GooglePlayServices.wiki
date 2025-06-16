@@ -54,6 +54,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -142,6 +146,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -204,6 +212,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -259,6 +271,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > GooglePlayServices_Achievements_SetSteps()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -318,6 +334,10 @@ This function will call the Google Play Services achievement overlay with all yo
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -356,6 +376,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |achievementId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
+
+<br>
+
+ <br>
 
 <br>
 

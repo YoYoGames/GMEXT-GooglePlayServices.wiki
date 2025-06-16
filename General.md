@@ -41,6 +41,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -105,6 +109,10 @@ This function returns whether or not the user has GooglePlayServices installed i
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -152,6 +160,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |serverClientId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The client ID of the server that will perform the authorization code flow exchange.|
 |forceRefreshToken|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, when the returned authorization code is exchanged, a refresh token will be included in addition to an access token.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -217,6 +229,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > GooglePlayServices_SignIn()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
