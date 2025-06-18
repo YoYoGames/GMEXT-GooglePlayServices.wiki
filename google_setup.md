@@ -1,6 +1,6 @@
 # Google Play Setup
 
-Before you can start using Google Play Services in your game and test it, you first need to set up a few things in Google Play. This page gives an overview of what needs to be set up and refers to the Google Play documentation for more information.
+Before you can start using Google Play Services in your game and test it, you first need to set up a few things on Google Play. This page gives an overview of what needs to be set up and refers to the Google Play documentation for more information.
 
 ## Setting up an App
 
