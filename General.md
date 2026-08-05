@@ -2,92 +2,31 @@
 
 # **General**
 
-Play Games Services sign-in provides you with a player's gaming identity, which is a platform-level, gaming-specific identity for Android players. This identity helps build a relationship between your game and the player. Players are more willing to use this identity to sign in than with alternate centralized systems.
+Availability, sign-in/authentication, and server-side access - plus the shared
+[PlayServicesResult](general#playservicesresult) envelope and [PlayServicesError](general#playserviceserror) codes every other module's
+functions use.
 
 ## Functions
 
-The following functions are provided for general tasks:
+Availability and authentication.
 
-* [GooglePlayServices_IsAuthenticated](general#googleplayservices_isauthenticated)
-* [GooglePlayServices_IsAvailable](general#googleplayservices_isavailable)
-* [GooglePlayServices_RequestServerSideAccess](general#googleplayservices_requestserversideaccess)
-* [GooglePlayServices_SignIn](general#googleplayservices_signin)
+* [play_services_is_available](general#play_services_is_available)
+* [play_services_sign_in](general#play_services_sign_in)
+* [play_services_is_authenticated](general#play_services_is_authenticated)
+* [play_services_request_server_side_access](general#play_services_request_server_side_access)
 
 ## Structs
 
-The following structures are provided as response for some GooglePlayServices API calls:
+The shared result envelope used across every module.
 
-* [GameJSON](general#gamejson)
+* [PlayServicesResult](general#playservicesresult)
 
-<br>
+## Constants
 
----
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# GooglePlayServices_IsAuthenticated
-
-Queries the servers for the current authentication status.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_IsAuthenticated()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_IsAuthenticated"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded|
-|isAuthenticated|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not player is authenticated|
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_IsAuthenticated()
-```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[? "type"] == "GooglePlayServices_IsAuthenticated")
-{
-    if(!async_load[?"success"])
-     exit
-
-    if(async_load[?"isAuthenticated"]);
-    {
-        show_debug_message("GoolePlayServices Player Authenticated")
-    }
-    else
-    {
-        GooglePlayServices_SignIn()
-    }
-}
-```
-The code above matches the response against the correct event type and, if the player is not authenticated yet, it calls [GooglePlayServices_SignIn](general#googleplayservices_signin) to initiate the sign in process.
-
-<br>
+* [PlayServicesError](general#playserviceserror)
+* [macros](general#macros)
 
 <br>
 
@@ -95,21 +34,18 @@ The code above matches the response against the correct event type and, if the p
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_IsAvailable
+# play_services_is_available
 
-This function returns whether or not the user has GooglePlayServices installed into their devices. This is required for using any of the extension functions.
+Checks whether Google Play Services is installed and up to date on the current device. Call
+this before using any other function in this extension.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_IsAvailable()
+> play_services_is_available()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -117,200 +53,338 @@ This function returns whether or not the user has GooglePlayServices installed i
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
+`true` if Google Play Services is available.
+
 <br>
 
 **Example:**
 
 ```gml
-if(GooglePlayServices_IsAvailable())
-{
-    show_debug_message("GooglePlayServices Available")
-    //Do something
-}
+if (play_services_is_available())
+    play_services_sign_in(sign_in_callback);
 ```
-The code sample above will check if the GooglePlayServices are installed into the device after a positive result from this call you can call any of the function from the extension.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_RequestServerSideAccess
+# play_services_sign_in
 
-Requests server-side access to Play Games Services for the currently signed-in player, this is necessary for 3rd party apps that need GooglePlayServices authentication.
+Manually requests that the game sign in with Play Games Services.
+> [!NOTE]
+>
+>  A sign-in attempt is made automatically when the game starts. Games only need to call this
+> manually if the automatic sign-in attempt failed, or to re-prompt after a manual sign-out.
 
-When requested, an authorization code is returned that can be used by your server to exchange for an access token (and conditionally a refresh token when `forceRefreshToken` is `true`). The access token may then be used by your server to access the Play Games Services web APIs. This is commonly used to complete a sign-in flow by verifying the Play Games Services player ID.
-
-If `forceRefreshToken` is `true`, when exchanging the authorization code, a refresh token will be returned in addition to the access token. The refresh token allows your server to request additional access tokens, allowing your server to continue accesses Play Games Services while the user is not actively playing your game. Refresh tokens are only generated for players that have auto sign-in setting enabled.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_RequestServerSideAccess(serverClientId, forceRefreshToken)
+> play_services_sign_in(callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|serverClientId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The client ID of the server that will perform the authorization code flow exchange.|
-|forceRefreshToken|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, when the returned authorization code is exchanged, a refresh token will be included in addition to an access token.|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the sign-in attempt completes.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).ActivityNull otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the sign-in attempt completes.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_RequestServerSideAccess"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|authCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The authorization code|
+|status|[PlayServicesResult](general#playservicesresult)|The sign-in request's outcome. Note `status.success` can<br>be `true` even when `is_authenticated` is `false` - the request itself completed, but the player<br>chose not to authenticate.|
+|is_authenticated|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the player is authenticated after this attempt.|
 
 <br>
 
 **Example:**
 
 ```gml
-GooglePlayServices_RequestServerSideAccess()
-```
-The code sample above requests for an authorization code that will allow server side access, the code can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[? "type"] == "GooglePlayServices_RequestServerSideAccess")
+play_services_sign_in(function(_status, _is_authenticated)
 {
-    if(!async_load[?"success"])
-       exit
-
-    var authorizationCode = async_load[?"authCode"];
-    // Use the code to request a accessToken (with optional refreshToken)
-
-}
+    if (_status.success && _is_authenticated)
+        show_debug_message("Signed in to Google Play Games");
+});
 ```
-The code above matches the response against the correct event type and in case of success caches the authorization code that can be later used on 3rd party libraries.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_SignIn
+# play_services_is_authenticated
 
-Manually requests that your game sign in with Play Games Services.
+Queries Google Play Games Services for the current sign-in/authentication status.
 
-> [!NOTE]
->
->  A sign-in attempt will be made automatically when your game starts. Games will only need to manually request to sign in if the automatic sign-in attempt failed.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_SignIn()
+> play_services_is_authenticated(callback)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the query completes.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).ActivityNull otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the query completes.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_SignIn"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded|
-|isAuthenticated|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not player is authenticated|
+|status|[PlayServicesResult](general#playservicesresult)|The query's outcome.|
+|is_authenticated|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the player is currently authenticated.|
 
 <br>
 
 **Example:**
 
 ```gml
-GooglePlayServices_SignIn()
-```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[? "type"] == "GooglePlayServices_SignIn")
+play_services_is_authenticated(function(_status, _is_authenticated)
 {
-    if(!async_load[?"success"])
-       exit
-
-    if(async_load[?"isAuthenticated"]);
-    {
-        show_debug_message("GoolePlayServices Player Authenticated")
-    }
-    else
-    {
-        show_debug_message("Lets continue without GooglePlayGameServices")
-    }
-}
+    if (_status.success && !_is_authenticated)
+        play_services_sign_in(sign_in_callback);
+});
 ```
-The code above matches the response against the correct event type and logs the success of the task.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GameJSON
+# play_services_request_server_side_access
 
-This is the GameJSON is a json formatted string representing a game and its associated metadata.
+Requests server-side access to Play Games Services for the currently signed-in player -
+necessary for a game backend that needs to authenticate the player independently. Returns an
+authorization code your server can exchange for an access token (and, if `force_refresh_token` is
+`true`, a refresh token as well).
 
-This struct is referenced by the following structs:
+A refresh token lets your server keep requesting new access tokens while the player isn't actively
+playing; refresh tokens are only issued for players who have auto sign-in enabled.
 
-* [SnapshotMetadataJSON](savedgames#snapshotmetadatajson)
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_request_server_side_access(server_client_id, force_refresh_token, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|server_client_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The OAuth 2.0 web client ID of the server that performs the<br>authorization code exchange.|
+|force_refresh_token|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to also request a refresh token when the authorization<br>code is exchanged.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the request completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the request completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The request's outcome.|
+|auth_code|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The authorization code, to be exchanged by your server. Only present<br>on success.|
+
+<br>
+
+**Example:**
+
+```gml
+play_services_request_server_side_access("your-server-client-id.apps.googleusercontent.com", false,
+    function(_status, _auth_code = undefined)
+    {
+        if (_status.success)
+        {
+            // send _auth_code to your backend to exchange for an access token
+        }
+    });
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesError
+
+The synchronous pre-flight return code every `play_services_*` function reports before the
+underlying Google Play Games call is ever attempted. `Ok` means the call was accepted and, for
+functions that take a `callback`, that callback will fire once the real async result is known;
+anything else means the callback never fires at all for that invocation.
+
+These constants are referenced by the following functions:
+
+* [play_services_achievements_show](achievements#play_services_achievements_show)
+* [play_services_achievements_increment](achievements#play_services_achievements_increment)
+* [play_services_achievements_reveal](achievements#play_services_achievements_reveal)
+* [play_services_achievements_set_steps](achievements#play_services_achievements_set_steps)
+* [play_services_achievements_unlock](achievements#play_services_achievements_unlock)
+* [play_services_achievements_get_status](achievements#play_services_achievements_get_status)
+* [play_services_sign_in](general#play_services_sign_in)
+* [play_services_is_authenticated](general#play_services_is_authenticated)
+* [play_services_request_server_side_access](general#play_services_request_server_side_access)
+* [play_services_player_current](player#play_services_player_current)
+* [play_services_player_current_id](player#play_services_player_current_id)
+* [play_services_player_stats_load](player#play_services_player_stats_load)
+* [play_services_player_load](player#play_services_player_load)
+* [play_services_friends_load](friends#play_services_friends_load)
+* [play_services_friends_load_more](friends#play_services_friends_load_more)
+* [play_services_friends_load_with_consent](friends#play_services_friends_load_with_consent)
+* [play_services_player_profile_show](friends#play_services_player_profile_show)
+* [play_services_player_search_show](friends#play_services_player_search_show)
+* [play_services_leaderboard_show_all](leaderboards#play_services_leaderboard_show_all)
+* [play_services_leaderboard_show](leaderboards#play_services_leaderboard_show)
+* [play_services_leaderboard_submit_score](leaderboards#play_services_leaderboard_submit_score)
+* [play_services_leaderboard_submit_score_with_tag](leaderboards#play_services_leaderboard_submit_score_with_tag)
+* [play_services_leaderboard_load_player_centered_scores](leaderboards#play_services_leaderboard_load_player_centered_scores)
+* [play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)
+* [play_services_uri_to_path](utilities#play_services_uri_to_path)
+* [play_services_saved_games_show_saved_games_ui](savedgames#play_services_saved_games_show_saved_games_ui)
+* [play_services_saved_games_commit_and_close](savedgames#play_services_saved_games_commit_and_close)
+* [play_services_saved_games_load](savedgames#play_services_saved_games_load)
+* [play_services_saved_games_open](savedgames#play_services_saved_games_open)
+* [play_services_saved_games_delete](savedgames#play_services_saved_games_delete)
+* [play_services_saved_games_resolve_conflict](savedgames#play_services_saved_games_resolve_conflict)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Ok`|The call was accepted.|
+|`NotAuthenticated`|The player is not authenticated. Call [play_services_sign_in](general#play_services_sign_in) or<br>[play_services_is_authenticated](general#play_services_is_authenticated) first.|
+|`ActivityNull`|The game's activity is not available yet (too early in the app lifecycle).|
+|`InvalidArgument`|An argument was invalid for the current state (e.g. a saved-game slot name<br>that hasn't been opened, or a friends page requested before the first page was loaded).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# macros
+
+Shared limits enforced by the Google Play Games Services API. Values outside these ranges are
+silently clamped (with a logcat warning), not rejected.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`PLAY_SERVICES_MAX_FRIENDS_PAGE_SIZE`|(value: '25')|
+|`PLAY_SERVICES_MAX_LEADERBOARD_RESULTS`|(value: '25')|
+|`PLAY_SERVICES_MIN_PAGE_SIZE`|(value: '1')|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesResult
+
+The uniform success/failure envelope delivered as the first argument to every async callback
+in this extension. The real payload (if any) always rides as further, separate positional arguments
+to `callback.call(status, data...)` - never bundled into this struct.
+
+This struct is referenced by the following functions:
+
+* [play_services_achievements_increment](achievements#play_services_achievements_increment)
+* [play_services_achievements_reveal](achievements#play_services_achievements_reveal)
+* [play_services_achievements_set_steps](achievements#play_services_achievements_set_steps)
+* [play_services_achievements_unlock](achievements#play_services_achievements_unlock)
+* [play_services_achievements_get_status](achievements#play_services_achievements_get_status)
+* [play_services_sign_in](general#play_services_sign_in)
+* [play_services_is_authenticated](general#play_services_is_authenticated)
+* [play_services_request_server_side_access](general#play_services_request_server_side_access)
+* [play_services_player_current](player#play_services_player_current)
+* [play_services_player_current_id](player#play_services_player_current_id)
+* [play_services_player_stats_load](player#play_services_player_stats_load)
+* [play_services_player_load](player#play_services_player_load)
+* [play_services_friends_load](friends#play_services_friends_load)
+* [play_services_friends_load_more](friends#play_services_friends_load_more)
+* [play_services_friends_load_with_consent](friends#play_services_friends_load_with_consent)
+* [play_services_player_search_show](friends#play_services_player_search_show)
+* [play_services_leaderboard_submit_score](leaderboards#play_services_leaderboard_submit_score)
+* [play_services_leaderboard_submit_score_with_tag](leaderboards#play_services_leaderboard_submit_score_with_tag)
+* [play_services_leaderboard_load_player_centered_scores](leaderboards#play_services_leaderboard_load_player_centered_scores)
+* [play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)
+* [play_services_uri_to_path](utilities#play_services_uri_to_path)
+* [play_services_saved_games_show_saved_games_ui](savedgames#play_services_saved_games_show_saved_games_ui)
+* [play_services_saved_games_commit_and_close](savedgames#play_services_saved_games_commit_and_close)
+* [play_services_saved_games_load](savedgames#play_services_saved_games_load)
+* [play_services_saved_games_open](savedgames#play_services_saved_games_open)
+* [play_services_saved_games_delete](savedgames#play_services_saved_games_delete)
+* [play_services_saved_games_resolve_conflict](savedgames#play_services_saved_games_resolve_conflict)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|areSnapshotsEnabled|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this game supports snapshots.|
-|achievementTotalCount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of achievements registered for this game.|
-|applicationId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The application ID for this game.|
-|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description of this game.|
-|developerName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the developer of this game.|
-|displayName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name for this game.|
-|featuredImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's featured (banner) image from Google Play (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no featured image.|
-|hiResImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's hi-res image (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no high-res image.|
-|iconImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An image URI that can be used to load the game's icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the game has no icon image.|
-|leaderboardCount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of leaderboards registered for this game.|
-|primaryCategory|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The primary category of the game.|
-|secondaryCategory|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The secondary category of the game.|
-|themeColor|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The theme color for this game.|
-|gamepadSupport|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this game is marked as supporting gamepads.|
+|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the operation succeeded.|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message on failure; an empty string on success.|
 
 <br>
+
+
+---

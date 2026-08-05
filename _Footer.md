@@ -1,1 +1,1 @@
-<p align="center">GameMaker 2025</p>
+<p align="center">GameMaker 2026</p>

@@ -2,31 +2,31 @@
 
 # **Achievements**
 
-Achievements can be a great way to increase your users' engagement within your game. You can implement achievements in your game to encourage players to experiment with features they might not normally use, or to approach your game with entirely different play styles. Achievements can also be a fun way for players to compare their progress with each other and engage in light-hearted competition.
+Unlocking, revealing, and tracking progress on achievements, plus the system Achievements UI.
 
 ## Functions
 
-The following functions are provided for working with achievements:
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [GooglePlayServices_Achievements_GetStatus](achievements#googleplayservices_achievements_getstatus)
-* [GooglePlayServices_Achievements_Increment](achievements#googleplayservices_achievements_increment)
-* [GooglePlayServices_Achievements_Reveal](achievements#googleplayservices_achievements_reveal)
-* [GooglePlayServices_Achievements_SetSteps](achievements#googleplayservices_achievements_setsteps)
-* [GooglePlayServices_Achievements_Show](achievements#googleplayservices_achievements_show)
-* [GooglePlayServices_Achievements_Unlock](achievements#googleplayservices_achievements_unlock)
-
-## Constants
-
-The following constants are provided to be used as input arguments or output values:
-
-* [AchievementState](achievements#achievementstate)
-* [AchievementType](achievements#achievementtype)
+* [play_services_achievements_show](achievements#play_services_achievements_show)
+* [play_services_achievements_increment](achievements#play_services_achievements_increment)
+* [play_services_achievements_reveal](achievements#play_services_achievements_reveal)
+* [play_services_achievements_set_steps](achievements#play_services_achievements_set_steps)
+* [play_services_achievements_unlock](achievements#play_services_achievements_unlock)
+* [play_services_achievements_get_status](achievements#play_services_achievements_get_status)
 
 ## Structs
 
-The following structurs are used as output values from the function calls to the GooglePlayServices API:
+This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
-* [AchievementStatusJSON](achievements#achievementstatusjson)
+* [PlayServicesAchievement](achievements#playservicesachievement)
+
+## Constants
+
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
+
+* [PlayServicesAchievementState](achievements#playservicesachievementstate)
+* [PlayServicesAchievementType](achievements#playservicesachievementtype)
 
 <br>
 
@@ -34,460 +34,388 @@ The following structurs are used as output values from the function calls to the
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_Achievements_GetStatus
+# play_services_achievements_show
 
-This function requests the Google Play Services API to query the status of the achievements for the current player.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Shows the system Achievements UI overlay, listing every achievement for this game.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_Achievements_GetStatus(forceReload)
+> play_services_achievements_show()
 > ```
-
-|Argument|Type|Description|
-|----|----|----|
-|forceReload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Should we force reload the achievements status.|
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the UI was launched,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_achievements_increment
+
+Increments an incremental achievement's progress by a number of steps. Has no effect beyond
+unlocking the achievement once `total_steps` is reached - calling it again afterward is harmless.
+Use [play_services_achievements_set_steps](achievements#play_services_achievements_set_steps) instead if you want to set an absolute step
+count rather than add to it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_achievements_increment(achievement_id, steps, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the (incremental) achievement.|
+|steps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of steps to add.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the request completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the request completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_GetStatus"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [AchievementStatusJSON](achievements#achievementstatusjson). This string can be parsed into a struct with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
+|status|[PlayServicesResult](general#playservicesresult)|The request's outcome.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_achievements_reveal
+
+Changes a hidden achievement's state to [PlayServicesAchievementState](achievements#playservicesachievementstate).Revealed for
+the signed-in player, without unlocking it.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_achievements_reveal(achievement_id, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the achievement.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the request completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the request completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The request's outcome.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_achievements_set_steps
+
+Sets an incremental achievement's progress to *at least* the given number of steps - it never
+decreases progress the player already has. Use
+[play_services_achievements_increment](achievements#play_services_achievements_increment) instead if you want to add to the current count
+rather than set an absolute value.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_achievements_set_steps(achievement_id, steps, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the (incremental) achievement.|
+|steps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The absolute step count to set.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the request completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the request completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The request's outcome.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_achievements_unlock
+
+Unlocks ([PlayServicesAchievementState](achievements#playservicesachievementstate).Unlocked) the given achievement for the
+signed-in player. For an incremental achievement, this immediately completes it regardless of its
+current step count.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_achievements_unlock(achievement_id, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the achievement.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the request completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the request completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The request's outcome.|
 
 <br>
 
 **Example:**
 
 ```gml
-GooglePlayServices_Achievements_GetStatus(achievementId);
-```
-The code sample above will initialize the status querie for all the available achievements. The result can then be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Achievements_GetStatus")
+play_services_achievements_unlock("CgkI....", function(_status)
 {
-    var array = json_parse(async_load[?"data"])
+    if (_status.success)
+        show_debug_message("Achievement unlocked");
+});
+```
 
-    array_sort(array, function(_ach1, _ach2) { return _ach1.name < _ach2.name ? -1 : 1 });
-    for(var a = 0 ; a < array_length(array) ; a++)
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_achievements_get_status
+
+Loads the current state of every achievement for this game, for the signed-in player.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_achievements_get_status(force_reload, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|force_reload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, bypasses the local cache and fetches fresh data from the<br>server.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the load completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The load's outcome.|
+|achievements|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [PlayServicesAchievement](achievements#playservicesachievement)|Every achievement's current state.<br>Empty on failure.|
+
+<br>
+
+**Example:**
+
+```gml
+play_services_achievements_get_status(false, function(_status, _achievements)
+{
+    if (!_status.success) return;
+
+    for (var i = 0; i < array_length(_achievements); i++)
     {
-        var struct = array[a];
-
-        show_debug_message(struct);
-
-        var ins = instance_create_depth(150+a*300,room_height/2-50,0,Obj_GooglePlayServices_Achievement_Entry)
-        ins.ID = struct.id
-        ins.description = struct.description
-        ins.lastUpdatedTimestamp = struct.lastUpdatedTimestamp
-        ins.name = struct.name
-        ins.revealedImage = struct.revealedImage
-        ins.state = struct.state
-        ins.typeAchievement = struct.typeAchievement
-        ins.unlockedImage = struct.unlockedImage
-        ins.xpValue = struct.xpValue
-
-        if(ins.typeAchievement == Achievement_TYPE_INCREMENTAL)
-        {
-            ins.currentSteps = struct.currentSteps
-            ins.formattedCurrentSteps = struct.formattedCurrentSteps
-            ins.formattedTotalSteps = struct.formattedTotalSteps
-            ins.totalSteps = struct.totalSteps
-        }
+        var _achievement = _achievements[i];
+        show_debug_message($"{_achievement.name}: {_achievement.state}");
     }
-}
+});
 ```
-The code above shows a way of reading the returned data using the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_Achievements_Increment
+# PlayServicesAchievementState
 
-This function requests the Google Play Services API to increment the achievement progress by a given amount of steps. Incremental achievements require a specific amount of steps before they are set as complete. You can also set the steps to a specific value using [GooglePlayServices_Achievements_SetSteps](achievements#googleplayservices_achievements_setsteps).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Achievements_Increment(achievementId, steps)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|achievementId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
-|steps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount of steps to increment by|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Increment"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Achievements_Increment(achievementId, 1);
-```
-The code sample above will increment the number of steps for the specified acheivement by 1. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Achievements_Increment")
-if(async_load[?"success"])
-{
-    //Done, let's continue
-}
-```
-The code above checks if the task was successful. This sample is taken from the demo project check the project for more context.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# GooglePlayServices_Achievements_Reveal
-
-This function requests the Google Play Services API to change the state of a given achievement to **revealed** ([AchievementState](achievements#achievementstate)) for the currently signed in player.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Achievements_Reveal(achievementId)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|achievementId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Reveal"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Achievements_Reveal(achievementId);
-```
-The code sample above will set the state of the specified acheivement to revealed. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Achievements_Reveal")
-if(async_load[?"success"])
-{
-    //Done, let's continue
-}
-```
-The code above checks if the task was successful. This sample is taken from the demo project check the project for more context.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# GooglePlayServices_Achievements_SetSteps
-
-This function requests the Google Play Services API to set the achievement progress to a given amount of steps. Incremental achievements require a specific amount of steps before they are set as complete. You can also increment the steps by a given amount using [GooglePlayServices_Achievements_Increment](achievements#googleplayservices_achievements_increment).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Achievements_SetSteps()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_SetSteps"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Achievements_SetSteps(achievementId,1);
-```
-The code sample above will set the number of steps for the specified acheivement to 1. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Achievements_SetSteps")
-if(async_load[?"success"])
-{
-    //Done, let's continue
-}
-```
-The code above checks if the task was successful. This sample is taken from the demo project check the project for more context.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# GooglePlayServices_Achievements_Show
-
-This function will call the Google Play Services achievement overlay with all your achievement information.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Achievements_Show()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Achievements_Show()
-```
-The code above will trigger the achievement overlay.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# GooglePlayServices_Achievements_Unlock
-
-This function requests the Google Play Services API to unlock ([AchievementState](achievements#achievementstate)) the given achievement for the currently signed in player.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Achievements_Unlock(achievementId)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|achievementId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the achievement|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Achievements_Unlock"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the achievement|
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Achievements_Unlock(achievementId);
-```
-The code sample above will set the state of the specified acheivement to unlocked. The result can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Achievements_Unlock")
-if(async_load[?"success"])
-{
-    //Done, let's continue
-}
-```
-The code above checks if the task was successful. This sample is taken from the demo project check the project for more context.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AchievementState
-
-These constants specify the achievement state.
+An achievement's unlock state.
 
 These constants are referenced by the following structs:
 
-* [AchievementStatusJSON](achievements#achievementstatusjson)
+* [PlayServicesAchievement](achievements#playservicesachievement)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`Achievement_STATE_HIDDEN`|Indicates a hidden achievement.|
-|`Achievement_STATE_REVEALED`|Indicates a revealed achievement.|
-|`Achievement_STATE_UNLOCKED`|Indicates an unlocked achievement.|
+|`Unlocked`|The achievement has been unlocked.|
+|`Revealed`|The achievement is visible to the player but not yet unlocked.|
+|`Hidden`|The achievement's existence is not yet shown to the player.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AchievementType
+# PlayServicesAchievementType
 
-These constants specify the type on an achievement.
+Whether an achievement unlocks all at once or tracks incremental progress.
 
 These constants are referenced by the following structs:
 
-* [AchievementStatusJSON](achievements#achievementstatusjson)
+* [PlayServicesAchievement](achievements#playservicesachievement)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`Achievement_TYPE_INCREMENTAL`|Indicates an incremental achievement.|
-|`Achievement_TYPE_STANDARD`|Indicates a standard achievement.|
+|`Standard`|Unlocked in a single step - [play_services_achievements_unlock](achievements#play_services_achievements_unlock) only.|
+|`Incremental`|Tracks progress via `current_steps`/`total_steps` -<br>[play_services_achievements_increment](achievements#play_services_achievements_increment)/[play_services_achievements_set_steps](achievements#play_services_achievements_set_steps)<br>apply.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AchievementStatusJSON
+# PlayServicesAchievement
 
-Represents an achievement and its associated metadata.
+An achievement's current state for the signed-in player. `current_steps`/`total_steps` are
+only meaningful for [PlayServicesAchievementType](achievements#playservicesachievementtype).Incremental achievements - both are `0`
+for a Standard achievement.
+
+This struct is referenced by the following functions:
+
+* [play_services_achievements_get_status](achievements#play_services_achievements_get_status)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of this achievement.|
-|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of this achievement.|
-|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The description for this achievement.|
-|state|[AchievementState](achievements#achievementstate)|The AchievementState of the achievement.|
-|typeAchievement|[AchievementType](achievements#achievementtype)|The AchievementType of the achievement.|
-|xpValue|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The XP value of this achievement.|
-|lastUpdatedTimestamp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The timestamp (in millseconds since epoch) at which this achievement was last updated.|
-|revealedImage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI string that can be used to load the achievement's revealed image icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the achievement has no revealed image.|
-|unlockedImage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI string that can be used to load the achievement's unlocked image icon (see [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)). Not present if the achievement has no revealed image.|
-|currentSteps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of steps this user has gone toward unlocking this achievement. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
-|formattedCurrentSteps|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The number of steps this user has gone toward unlocking this achievement (formatted for the user's locale). Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
-|totalSteps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of steps necessary to unlock this achievement. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
-|formattedTotalSteps|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The total number of steps necessary to unlock this achievement, formatted for the user's locale. Only available for incremental achievement types ([AchievementType](achievements#achievementtype)).|
+|achievement_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The achievement's unique ID.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The achievement's display name.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The achievement's description (typically the "how to unlock" text).|
+|state|[PlayServicesAchievementState](achievements#playservicesachievementstate)|The achievement's current state.|
+|type|[PlayServicesAchievementType](achievements#playservicesachievementtype)|Whether this achievement is standard or<br>incremental.|
+|current_steps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of steps completed so far. Incremental achievements only.|
+|total_steps|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The total number of steps required to unlock. Incremental achievements<br>only.|
+|last_updated_timestamp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|When this achievement was last updated, in milliseconds since<br>epoch.|
+|xp_value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The XP awarded for unlocking this achievement.|
+|revealed_image_uri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI for the achievement's revealed-state image. Convert to<br>a local path with [play_services_uri_to_path](utilities#play_services_uri_to_path) before loading it as a sprite. Only present<br>once the achievement has been revealed.|
+|unlocked_image_uri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI for the achievement's unlocked-state image. Convert to<br>a local path with [play_services_uri_to_path](utilities#play_services_uri_to_path) before loading it as a sprite. Only present<br>once the achievement has been unlocked.|
 
 <br>
+
+
+---

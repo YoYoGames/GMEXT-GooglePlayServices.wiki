@@ -2,21 +2,24 @@
 
 # **Player**
 
-Being able to access player information allows for a much better gaming experience. The game can be tailored to the gamer in new and creative ways. This functions will allow you to gain that kind of costumization.
+Loading the current player's own profile and stats, and looking up other players by ID. See
+[Friends](friends) for the friends list and the player-search/profile-compare system UIs.
 
 ## Functions
 
-The following functions are provided for working with player data:
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [GooglePlayServices_Player_Current](player#googleplayservices_player_current)
-* [GooglePlayServices_Player_CurrentID](player#googleplayservices_player_currentid)
-* [GooglePlayServices_PlayerStats_LoadPlayerStats](player#googleplayservices_playerstats_loadplayerstats)
+* [play_services_player_current](player#play_services_player_current)
+* [play_services_player_current_id](player#play_services_player_current_id)
+* [play_services_player_stats_load](player#play_services_player_stats_load)
+* [play_services_player_load](player#play_services_player_load)
 
 ## Structs
 
-The following structures are used by the API to expose data to the developer:
+This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
-* [PlayerJSON](player#playerjson)
+* [PlayServicesPlayerInfo](player#playservicesplayerinfo)
+* [PlayServicesPlayerStatsInfo](player#playservicesplayerstatsinfo)
 
 <br>
 
@@ -24,252 +27,281 @@ The following structures are used by the API to expose data to the developer:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_Player_Current
+# play_services_player_current
 
-This function queries the Google Play server for information on the current signed-in player.
+Loads the currently signed-in player's own profile.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_Player_Current()
+> play_services_player_current(callback)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the load completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Player_Current"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded|
-|player|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The information of the player as a json formatted string of [PlayerJSON](player#playerjson). This string can be parsed into a struct with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
+|status|[PlayServicesResult](general#playservicesresult)|The load's outcome.|
+|player|[PlayServicesPlayerInfo](player#playservicesplayerinfo)|The current player's profile. Only present on<br>success.|
 
 <br>
 
 **Example:**
 
 ```gml
-GooglePlayServices_Player_Current()
-```
-The code sample above will trigger a player data fetch and the callback can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[? "type"] == "GooglePlayServices_Player_Current")
+play_services_player_current(function(_status, _player = undefined)
 {
-    if(!async_load[?"success"])
-       exit
-
-    var playerInfo = json_parse(async_load[? "player"]);
-
-    // ### Available members #### (some are optional, check documentation)
-    // bannerImageLandscapeUri
-    // bannerImagePortraitUri
-    // displayName
-    // hiResImageUri
-    // iconImageUri
-    // currentXpTotal
-    // lastLevelUpTimestamp
-    // currentLevelNumber
-    // currentMaxXp
-    // currentMinXp
-    // nextLevelNumber
-    // nextMaxXp
-    // nextMinXp
-    // playerId
-    // retrievedTimestamp
-    // title
-
-}
+    if (_status.success)
+        show_debug_message($"Signed in as {_player.display_name}");
+});
 ```
-The code above matches the response against the correct event type and parses the player data string into a struct ([PlayerJSON](player#playerjson)) using the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_Player_CurrentID
+# play_services_player_current_id
 
-This function queries the Google Play server for information on the current player's unique id.
+Loads just the currently signed-in player's unique ID, without the rest of the profile.
+Cheaper than [play_services_player_current](player#play_services_player_current) when only the ID is needed.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_Player_CurrentID()
+> play_services_player_current_id(callback)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the load completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Player_CurrentID"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|playerID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the current player.|
+|status|[PlayServicesResult](general#playservicesresult)|The load's outcome.|
+|player_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The current player's unique ID. Only present on success.|
 
 <br>
 
-**Example:**
-
-```gml
-GooglePlayServices_Player_CurrentID()
-```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[? "type"] == "GooglePlayServices_Player_CurrentID")
-{
-    if(!async_load[?"success"])
-       exit
-
-    var playerId = async_load[? "playerID"];
-}
-```
-The code above matches the response against the correct event type and cache the playerID into a variable.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_PlayerStats_LoadPlayerStats
+# play_services_player_stats_load
 
-This function queries the Google Play server for a lot of statistical values regarding the logged in player.
+Loads aggregate play statistics for the currently signed-in player.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_PlayerStats_LoadPlayerStats()
+> play_services_player_stats_load(force_reload, callback)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|force_reload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, bypasses the local cache and fetches fresh data from the<br>server. Prefer `false` for most calls to benefit from caching.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the load completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_PlayerStats_LoadPlayerStats"`.|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|AverageSessionLength|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The average session length of the player in minutes.|
-|DaysSinceLastPlayed|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximate number of days since the player last played.|
-|NumberOfPurchases|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximate number of in-app purchases for the player.|
-|NumberOfSessions|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximate number of sessions of the player.|
-|SessionPercentile|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximation of sessions percentile for the player.|
-|SpendPercentile|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximate spend percentile of the player.|
+|status|[PlayServicesResult](general#playservicesresult)|The load's outcome.|
+|stats|[PlayServicesPlayerStatsInfo](player#playservicesplayerstatsinfo)|The player's stats. Only present on success.|
 
 <br>
 
-**Example:**
-
-```gml
-GooglePlayServices_PlayerStats_LoadPlayerStats()
-```
-The code sample above save the identifier that can be used inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[? "type"] == "GooglePlayServices_PlayerStats_LoadPlayerStats")
-{
-    if(!async_load[?"success"])
-       exit
-
-    // Do something with the data
-}
-```
-The code above matches the response against the correct event type and bails out if the task was not successful.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# PlayerJSON
+# play_services_player_load
 
-Represents a player and its associated metadata.
+Loads another player's public profile by ID (e.g. a friend or a leaderboard/achievement
+score holder's ID).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_player_load(player_id, force_reload, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|player_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the player to load.|
+|force_reload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, bypasses the local cache and fetches fresh data from the<br>server.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the load completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The load's outcome.|
+|player|[PlayServicesPlayerInfo](player#playservicesplayerinfo)|The requested player's profile. Only present on<br>success.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesPlayerInfo
+
+A player's public Play Games Services profile. String fields are absent, not empty strings,
+when Google has no value for them - check presence before use.
+
+This struct is referenced by the following functions:
+
+* [play_services_player_current](player#play_services_player_current)
+* [play_services_player_load](player#play_services_player_load)
+* [play_services_friends_load](friends#play_services_friends_load)
+* [play_services_friends_load_more](friends#play_services_friends_load_more)
+* [play_services_friends_load_with_consent](friends#play_services_friends_load_with_consent)
+* [play_services_player_search_show](friends#play_services_player_search_show)
 
 This struct is referenced by the following structs:
 
-* [LeaderboardEntryJSON](leaderboards#leaderboardentryjson)
-* [SnapshotMetadataJSON](savedgames#snapshotmetadatajson)
+* [PlayServicesLeaderboardScore](leaderboards#playservicesleaderboardscore)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|bannerImageLandscapeUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI for loading this player's landscape banner image (see GooglePlayServices_UriToPath). Not present if the player has no landscape banner image image.|
-|bannerImagePortraitUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI for loading this player's portrait banner image (see GooglePlayServices_UriToPath). Not present if the player has no portrait banner image.|
-|displayName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name for this player.|
-|hiResImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI for loading this player's hi-res profile image (see GooglePlayServices_UriToPath). Not present if the player has no high-resolution image.|
-|iconImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI for loading this player's icon-size profile image (see GooglePlayServices_UriToPath). Not present if the player has no icon image.|
-|currentXpTotal|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The player's current XP value.|
-|lastLevelUpTimestamp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The timestamp of the player's last level-up.|
-|currentLevelNumber|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number for the current level.|
-|currentMaxXp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum XP value represented by the current level, exclusive.|
-|currentMinXp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The minimum XP value needed to attain the current level, inclusive.|
-|nextLevelNumber|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number for the next level. Not present if the player is already at the maximum level.|
-|nextMaxXp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum XP value represented by the next level, exclusive. Not present if the player is already at the maximum level.|
-|nextMinXp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The minimum XP value needed to attain the next level, inclusive. Not present if the player is already at the maximum level.|
-|playerId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of this player.|
-|retrievedTimestamp|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The timestamp at which this player record was last updated locally.|
-|title|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title of the player.|
-|hasHiResImage|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates whether this player has a hi-res profile image to display.|
-|hasIconImage|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates whether this player has an icon-size profile image to display.|
+|player_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The player's unique Play Games Services ID.|
+|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The player's display name.|
+|title|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The player's in-game title (e.g. an experience-level title), if any.|
+|icon_image_uri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI for the player's icon-size profile image. Convert to a<br>local path with [play_services_uri_to_path](utilities#play_services_uri_to_path) before loading it as a sprite.|
+|hi_res_image_uri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A URI for the player's hi-res profile image. Convert to a local<br>path with [play_services_uri_to_path](utilities#play_services_uri_to_path) before loading it as a sprite.|
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesPlayerStatsInfo
+
+Aggregate play statistics for a player, as estimated by Google Play Games Services. Any
+field can come back as `-1` (Google's `UNSET_VALUE`) when there isn't enough data to calculate it -
+check for `-1` before trusting a value.
+> [!NOTE]
+>
+>  `churn_probability`, `high_spender_probability`, `spend_probability`, and
+> `total_spend_next_28_days` mirror Google's own deprecated `PlayerStats` getters, which now always
+> return `-1` regardless of the player's real data - do not rely on these four for real predictions.
+
+This struct is referenced by the following functions:
+
+* [play_services_player_stats_load](player#play_services_player_stats_load)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|average_session_length|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The average session length, in minutes.|
+|days_since_last_played|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximate number of days since the player last played.|
+|number_of_purchases|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximate number of in-app purchases made by the player.|
+|number_of_sessions|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The approximate number of sessions the player has had.|
+|session_percentile|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The player's session-count percentile versus this game's player<br>base, `0`-`1` (higher means more sessions played).|
+|spend_percentile|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The player's spend percentile versus this game's player base,<br>`0`-`1` (higher means more spent).|
+|churn_probability|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Always `-1` - see the note above.|
+|high_spender_probability|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Always `-1` - see the note above.|
+|spend_probability|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Always `-1` - see the note above.|
+|total_spend_next_28_days|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Always `-1` - see the note above.|
+
+<br>
+
+
+---

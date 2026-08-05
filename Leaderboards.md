@@ -2,32 +2,36 @@
 
 # **Leaderboards**
 
-Leaderboards can be a fun way to drive competition among your players, both for your most hardcore fans (who will be fighting for the top spot in a public leaderboard) and for your more casual players (who will be interested in comparing their progress to their friends').
+Submitting and loading leaderboard scores, plus the system Leaderboards UI.
 
 ## Functions
 
-The following functions are provided for working with leaderboards:
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [GooglePlayServices_Leaderboard_LoadPlayerCenteredScores](leaderboards#googleplayservices_leaderboard_loadplayercenteredscores)
-* [GooglePlayServices_Leaderboard_LoadTopScores](leaderboards#googleplayservices_leaderboard_loadtopscores)
-* [GooglePlayServices_Leaderboard_Show](leaderboards#googleplayservices_leaderboard_show)
-* [GooglePlayServices_Leaderboard_ShowAll](leaderboards#googleplayservices_leaderboard_showall)
-* [GooglePlayServices_Leaderboard_SubmitScore](leaderboards#googleplayservices_leaderboard_submitscore)
-
-## Constants
-
-The following constants are provided to be used as input arguments or output values:
-
-* [LeaderboardCollection](leaderboards#leaderboardcollection)
-* [LeaderboardTimeSpan](leaderboards#leaderboardtimespan)
+* [play_services_leaderboard_show_all](leaderboards#play_services_leaderboard_show_all)
+* [play_services_leaderboard_show](leaderboards#play_services_leaderboard_show)
+* [play_services_leaderboard_submit_score](leaderboards#play_services_leaderboard_submit_score)
+* [play_services_leaderboard_submit_score_with_tag](leaderboards#play_services_leaderboard_submit_score_with_tag)
+* [play_services_leaderboard_load_player_centered_scores](leaderboards#play_services_leaderboard_load_player_centered_scores)
+* [play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)
 
 ## Structs
 
-The following structures are used as output values from the function calls to the GooglePlayServices API:
+This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
 
-* [LeaderboardEntryJSON](leaderboards#leaderboardentryjson)
-* [LeaderboardReportJSON](leaderboards#leaderboardreportjson)
-* [LeaderboardReportEntryJSON](leaderboards#leaderboardreportentryjson)
+* [PlayServicesScoreSubmission](leaderboards#playservicesscoresubmission)
+* [PlayServicesScoreReportInfo](leaderboards#playservicesscorereportinfo)
+* [PlayServicesLeaderboardVariant](leaderboards#playservicesleaderboardvariant)
+* [PlayServicesLeaderboard](leaderboards#playservicesleaderboard)
+* [PlayServicesLeaderboardScore](leaderboards#playservicesleaderboardscore)
+
+## Constants
+
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
+
+* [PlayServicesLeaderboardTimeSpan](leaderboards#playservicesleaderboardtimespan)
+* [PlayServicesLeaderboardCollection](leaderboards#playservicesleaderboardcollection)
+* [PlayServicesLeaderboardScoreOrder](leaderboards#playservicesleaderboardscoreorder)
 
 <br>
 
@@ -35,431 +39,508 @@ The following structures are used as output values from the function calls to th
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_Leaderboard_LoadPlayerCenteredScores
+# play_services_leaderboard_show_all
 
-Asynchronously load the player-centered page of scores for a given leaderboard. If the player does not have a score on this leaderboard, this call will return the first page instead.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Shows the system Leaderboards UI overlay, listing every leaderboard for this game.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_Leaderboard_LoadPlayerCenteredScores(leaderboardId, span, collection, maxResults, forceReload)
+> play_services_leaderboard_show_all()
 > ```
-
-|Argument|Type|Description|
-|----|----|----|
-|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
-|span|[LeaderboardTimeSpan](leaderboards#leaderboardtimespan)|The time span to retrieve data for.|
-|collection|[LeaderboardCollection](leaderboards#leaderboardcollection)|he collection to retrieve scores for|
-|maxResults|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to fetch per page. Must be between 1 and 25.|
-|forceReload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If true, this call will clear any locally cached data and attempt to fetch the latest data from the server. This would commonly be used for something like a user-initiated refresh. Normally, this should be set to false to gain advantages of data caching.|
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the UI was launched,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_leaderboard_show
+
+Shows the system Leaderboard UI overlay for a single leaderboard.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_leaderboard_show(leaderboard_id)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|leaderboard_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the leaderboard to show.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the UI was launched,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_leaderboard_submit_score
+
+Submits a score to a leaderboard, evaluated against the daily/weekly/all-time buckets
+simultaneously. Only the highest score per bucket is ever kept - submitting a lower score than the
+player's existing best for a bucket has no effect on that bucket. Use
+[play_services_leaderboard_submit_score_with_tag](leaderboards#play_services_leaderboard_submit_score_with_tag) to attach a tag to the submission.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_leaderboard_submit_score(leaderboard_id, score, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|leaderboard_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the leaderboard.|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score to submit.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the submission completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the submission completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_LoadPlayerCenteredScores"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [LeaderboardEntryJSON](leaderboards#leaderboardentryjson). This string can be parsed into an array with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
+|status|[PlayServicesResult](general#playservicesresult)|The submission's outcome.|
+|report|[PlayServicesScoreReportInfo](leaderboards#playservicesscorereportinfo)|The per-time-span submission report. Only<br>present on success.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_leaderboard_submit_score_with_tag
+
+Submits a score to a leaderboard with an attached tag, same as
+[play_services_leaderboard_submit_score](leaderboards#play_services_leaderboard_submit_score) but stamping `score_tag` onto the winning entry
+for later retrieval (e.g. to encode which game mode or character produced the score).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_leaderboard_submit_score_with_tag(leaderboard_id, score, score_tag, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|leaderboard_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the leaderboard.|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score to submit.|
+|score_tag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|An arbitrary tag to associate with this score, up to 64 characters.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the submission completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the submission completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The submission's outcome.|
+|report|[PlayServicesScoreReportInfo](leaderboards#playservicesscorereportinfo)|The per-time-span submission report. Only<br>present on success.|
 
 <br>
 
 **Example:**
 
 ```gml
-GooglePlayServices_Leaderboard_LoadPlayerCenteredScores(Leaderboard1, Leaderboard_TIME_SPAN_ALL_TIME, Leaderboard_COLLECTION_PUBLIC, 5, true)
-```
-The code sample above will start a query for player centered leaderboard entries. The results can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Leaderboard_LoadPlayerCenteredScores")
-{
-    var array = json_parse(async_load[?"data"])
-    for(var a = 0 ; a < array_length(array) ; a ++)
+play_services_leaderboard_submit_score_with_tag(leaderboard_id, 12345, "archer",
+    function(_status, _report = undefined)
     {
-        var struct = array[a]
-        var ins = instance_create_depth(800,200+a*75,00,Obj_GooglePlayServices_Leaderboard_Entry)
-        ins.displayRank = struct.displayRank;
-        ins.displayScore = struct.displayScore;
-        ins.rank = struct.rank;
-        ins.rawScore = struct.rawScore;
-        ins.scoreHolder = struct.scoreHolder;
-        ins.scoreHolderDisplayName = struct.scoreHolderDisplayName;
-        ins.scoreHolderHiResImageUri = struct.scoreHolderHiResImageUri;
-        ins.scoreHolderIconImageUri = struct.scoreHolderIconImageUri;
-
-        // This is an options parameter and is only present if a scoreTag was provided.
-        ins.scoreTag = struct[$ "scoreTag"];
-
-        ins.timestampMillis = struct.timestampMillis;
-    }
-}
+        if (_status.success && _report.all_time.new_best)
+            show_debug_message("New all-time best!");
+    });
 ```
-The code above shows a way of reading the returned data using the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_Leaderboard_LoadTopScores
+# play_services_leaderboard_load_player_centered_scores
 
-Asynchronously load the top page of scores for a given leaderboard.
+Loads the page of scores centered on the signed-in player's own rank. If the player has no
+score on this leaderboard, this loads the top page instead (same as
+[play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_Leaderboard_LoadTopScores(leaderboardId, span, collection, maxResults, forceReload)
+> play_services_leaderboard_load_player_centered_scores(leaderboard_id, span, leaderboard_collection, max_results, force_reload, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
-|span|[LeaderboardTimeSpan](leaderboards#leaderboardtimespan)|The time span to retrieve data for.|
-|collection|[LeaderboardCollection](leaderboards#leaderboardcollection)|he collection to retrieve scores for|
-|maxResults|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to fetch per page. Must be between 1 and 25.|
-|forceReload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If true, this call will clear any locally cached data and attempt to fetch the latest data from the server. This would commonly be used for something like a user-initiated refresh. Normally, this should be set to false to gain advantages of data caching.|
-
-<br>
-
- <br>
+|leaderboard_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the leaderboard.|
+|span|[PlayServicesLeaderboardTimeSpan](leaderboards#playservicesleaderboardtimespan)|Which time span to load scores for.|
+|leaderboard_collection|[PlayServicesLeaderboardCollection](leaderboards#playservicesleaderboardcollection)|Which collection to load<br>scores for.|
+|max_results|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to return, clamped to the range<br>[[macros](general#macros).PLAY_SERVICES_MIN_PAGE_SIZE, [macros](general#macros).PLAY_SERVICES_MAX_LEADERBOARD_RESULTS].|
+|force_reload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, bypasses the local cache and fetches fresh data from the<br>server.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the load completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_LoadTopScores"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of an array of [LeaderboardEntryJSON](leaderboards#leaderboardentryjson). This string can be parsed into an array with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm).|
+|status|[PlayServicesResult](general#playservicesresult)|The load's outcome.|
+|leaderboard|[PlayServicesLeaderboard](leaderboards#playservicesleaderboard)|The leaderboard's own metadata. Only present<br>on success.|
+|scores|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [PlayServicesLeaderboardScore](leaderboards#playservicesleaderboardscore)|The loaded page of scores. Empty on<br>failure.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# play_services_leaderboard_load_top_scores
+
+Loads the top-ranked page of scores for a leaderboard.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> play_services_leaderboard_load_top_scores(leaderboard_id, span, leaderboard_collection, max_results, force_reload, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|leaderboard_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID of the leaderboard.|
+|span|[PlayServicesLeaderboardTimeSpan](leaderboards#playservicesleaderboardtimespan)|Which time span to load scores for.|
+|leaderboard_collection|[PlayServicesLeaderboardCollection](leaderboards#playservicesleaderboardcollection)|Which collection to load<br>scores for.|
+|max_results|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of scores to return, clamped to the range<br>[[macros](general#macros).PLAY_SERVICES_MIN_PAGE_SIZE, [macros](general#macros).PLAY_SERVICES_MAX_LEADERBOARD_RESULTS].|
+|force_reload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If `true`, bypasses the local cache and fetches fresh data from the<br>server.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes.|
+
+<br>
+
+**Returns:**
+
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).NotAuthenticated or [PlayServicesError](general#playserviceserror).ActivityNull
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the load completes or fails.
+
+|Key|Type|Description|
+|----|----|----|
+|status|[PlayServicesResult](general#playservicesresult)|The load's outcome.|
+|leaderboard|[PlayServicesLeaderboard](leaderboards#playservicesleaderboard)|The leaderboard's own metadata. Only present<br>on success.|
+|scores|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [PlayServicesLeaderboardScore](leaderboards#playservicesleaderboardscore)|The loaded page of scores. Empty on<br>failure.|
 
 <br>
 
 **Example:**
 
 ```gml
-GooglePlayServices_Leaderboard_LoadTopScores(Leaderboard1, Leaderboard_TIME_SPAN_ALL_TIME, Leaderboard_COLLECTION_PUBLIC, 5, true)
-```
-The code sample above will start a query for top scores leaderboard entries. The results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Leaderboard_LoadTopScores")
-{
-    var array = json_parse(async_load[?"data"])
-    for(var a = 0 ; a < array_length(array) ; a ++)
+play_services_leaderboard_load_top_scores(leaderboard_id, PlayServicesLeaderboardTimeSpan.AllTime,
+    PlayServicesLeaderboardCollection.Public, PLAY_SERVICES_MAX_LEADERBOARD_RESULTS, false,
+    function(_status, _leaderboard = undefined, _scores = [])
     {
-        var struct = array[a]
-        var ins = instance_create_depth(800,200+a*75,00,Obj_GooglePlayServices_Leaderboard_Entry)
-        ins.displayRank = struct.displayRank;
-        ins.displayScore = struct.displayScore;
-        ins.rank = struct.rank;
-        ins.rawScore = struct.rawScore;
-        ins.scoreHolder = struct.scoreHolder;
-        ins.scoreHolderDisplayName = struct.scoreHolderDisplayName;
-        ins.scoreHolderHiResImageUri = struct.scoreHolderHiResImageUri;
-        ins.scoreHolderIconImageUri = struct.scoreHolderIconImageUri;
+        if (!_status.success) return;
 
-        // This is an options parameter and is only present if a scoreTag was provided.
-        ins.scoreTag = struct[$ "scoreTag"];
-
-        ins.timestampMillis = struct.timestampMillis;
-    }
-}
+        for (var i = 0; i < array_length(_scores); i++)
+            show_debug_message($"#{_scores[i].display_rank}: {_scores[i].display_score}");
+    });
 ```
-The code above shows a way of reading the returned data using the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). This sample is taken from the demo project check the project for more context.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_Leaderboard_Show
+# PlayServicesLeaderboardTimeSpan
 
-This function will call the Google Play Services overlay for a specific leaderboard.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Leaderboard_Show(leaderboardId)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Leaderboard_Show(leaderboardId);
-```
-The code above will trigger the leaderboard overlay of the given leaderboard.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# GooglePlayServices_Leaderboard_ShowAll
-
-This function will call the general Google Play Services leaderboards overlay. Here the user will have access to all the existing leaderboards of the current application.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Leaderboard_ShowAll()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Leaderboard_ShowAll()
-```
-The code above will trigger the leaderboard overlay of all the available leaderboards for this game.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# GooglePlayServices_Leaderboard_SubmitScore
-
-This function requests the Google Play Services API to submit a score to the given leaderboard.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> GooglePlayServices_Leaderboard_SubmitScore(leaderboardId, score, scoreTag)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique identifier of the leaderboard.|
-|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value to be submitted to the leaderboard (remember that only the highest score value is displayed in the leaderboard).|
-|scoreTag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A tag that will be added to the value being submitted to the leaderboard (note that this value is required, if you don't want to set a tag use an empty string).|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_Leaderboard_SubmitScore"`|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|leaderboardId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique name of the leaderboard.|
-|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The submitted score.|
-|scoreTag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag for the current submission.|
-|report|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A json formatted string of [LeaderboardReportJSON](leaderboards#leaderboardreportjson). This string can be parsed into a struct with the function [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm). Only available if the task succeeds.|
-
-<br>
-
-**Example:**
-
-```gml
-GooglePlayServices_Leaderboard_SubmitScore(leaderId, 100, "archer");
-```
-The code sample above will submit a new score to the leaderboard with a specific tag (&quot;archer&quot;). The result can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) as follows:
-```gml
-if(async_load[?"type"] == "GooglePlayServices_Leaderboard_SubmitScore")
-if(async_load[?"success")
-{
-    //Done, let's continue
-}
-```
-The code above checks if the task was successful. This sample is taken from the demo project check the project for more context.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# LeaderboardCollection
-
-These constants represent kinds of leaderboard collections.
+The time span a leaderboard variant covers.
 
 These constants are referenced by the following functions:
 
-* [GooglePlayServices_Leaderboard_LoadPlayerCenteredScores](leaderboards#googleplayservices_leaderboard_loadplayercenteredscores)
-* [GooglePlayServices_Leaderboard_LoadTopScores](leaderboards#googleplayservices_leaderboard_loadtopscores)
+* [play_services_leaderboard_load_player_centered_scores](leaderboards#play_services_leaderboard_load_player_centered_scores)
+* [play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)
+
+These constants are referenced by the following structs:
+
+* [PlayServicesLeaderboardVariant](leaderboards#playservicesleaderboardvariant)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`Leaderboard_COLLECTION_SOCIAL`|These leaderboards contain the scores of players in the viewing player's friends list.|
-|`Leaderboard_COLLECTION_PUBLIC`|Public leaderboards contain the scores of players who are sharing their gameplay activity publicly.|
+|`Daily`|Scores for the current day. Resets daily at 11:59 PM Pacific time.|
+|`Weekly`|Scores for the current week. Resets weekly, Sunday 11:59 PM Pacific time.|
+|`AllTime`|All scores ever submitted. Never resets.|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# LeaderboardTimeSpan
+# PlayServicesLeaderboardCollection
 
-These constants represent the various types of time span that can be used.
+Which set of players a leaderboard variant's scores are drawn from.
 
 These constants are referenced by the following functions:
 
-* [GooglePlayServices_Leaderboard_LoadPlayerCenteredScores](leaderboards#googleplayservices_leaderboard_loadplayercenteredscores)
-* [GooglePlayServices_Leaderboard_LoadTopScores](leaderboards#googleplayservices_leaderboard_loadtopscores)
+* [play_services_leaderboard_load_player_centered_scores](leaderboards#play_services_leaderboard_load_player_centered_scores)
+* [play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)
+
+These constants are referenced by the following structs:
+
+* [PlayServicesLeaderboardVariant](leaderboards#playservicesleaderboardvariant)
 
 <br>
 
 |Member|Description|
 |----|----|
-|`Leaderboard_TIME_SPAN_DAILY`|Refers to the scores of the day. Scores are reset every day. The reset occurs at 11:59PM PST.|
-|`Leaderboard_TIME_SPAN_WEEKLY`|Refers to the scores of the week. Scores are reset once per week. The reset occurs at 11:59PM PST on Sunday.|
-|`Leaderboard_TIME_SPAN_ALL_TIME`|Refers to all the scores. Scores are never reset.|
+|`Public`|Scores from every player sharing their gameplay activity publicly.|
+|`Friends`|Scores from players in the signed-in player's friends list (see [Friends](friends)).|
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# LeaderboardEntryJSON
+# PlayServicesLeaderboardScoreOrder
 
-Represents a score and its associated metadata.
+How raw scores are ranked on a leaderboard.
+
+These constants are referenced by the following structs:
+
+* [PlayServicesLeaderboard](leaderboards#playservicesleaderboard)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`SmallerIsBetter`|A lower raw score ranks higher (e.g. a completion-time leaderboard).|
+|`LargerIsBetter`|A higher raw score ranks higher (e.g. a points leaderboard).|
 
 <br>
 
-|Member|Type|Description|
-|----|----|----|
-|displayRank|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A formatted string to display for this rank. This handles appropriate localization and formatting.|
-|displayScore|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A formatted string to display for this score. The details of the formatting are specified by the developer in their dev console.|
-|rank|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The rank returned from the server for this score. Note that this may not be exact and that multiple scores can have identical ranks. Lower ranks indicate a better score, with rank 1 being the best score on the board.|
-|rawScore|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score value.|
-|scoreHolder|[PlayerJSON](player#playerjson)|A struct of PlayerJSON.|
-|scoreHolderDisplayName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the player that scored this particular score.|
-|scoreHolderHiResImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI of the hi-res image to display for the player who scored this score (you can later convert the uri to a local path using the [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)).|
-|scoreHolderIconImageUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI of the icon image to display for the player who scored this score (you can later convert the uri to a local path using the [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)).|
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# LeaderboardReportJSON
+# PlayServicesScoreSubmission
 
-Represents a leaderboard report and its associated metadata.
-
-<br>
-
-|Member|Type|Description|
-|----|----|----|
-|allTime|[LeaderboardReportEntryJSON](leaderboards#leaderboardreportentryjson)|The all time result report.|
-|weekly|[LeaderboardReportEntryJSON](leaderboards#leaderboardreportentryjson)|The weekly result report.|
-|daily|[LeaderboardReportEntryJSON](leaderboards#leaderboardreportentryjson)|The daily result report|
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# LeaderboardReportEntryJSON
-
-Represents a leaderboard report entry.
+The outcome of a score submission for a single time-span bucket (daily/weekly/all-time).
 
 This struct is referenced by the following structs:
 
-* [LeaderboardReportJSON](leaderboards#leaderboardreportjson)
+* [PlayServicesScoreReportInfo](leaderboards#playservicesscorereportinfo)
 
 <br>
 
 |Member|Type|Description|
 |----|----|----|
-|isNewBest|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not this score is a new best.|
-|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score submitted to the server.|
-|scoreTag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag used the submittion of the achievement.|
+|raw_score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score value that ended up on the leaderboard for this time span<br>(the submitted score, unless a better one already existed).|
+|formatted_score|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`raw_score` formatted for display, per the leaderboard's<br>configured format.|
+|score_tag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag associated with the winning score, if one was submitted with<br>it.|
+|new_best|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the submitted score is a new best for this time span.|
 
 <br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesLeaderboardVariant
+
+One collection/time-span combination of a leaderboard.
+
+This struct is referenced by the following structs:
+
+* [PlayServicesLeaderboard](leaderboards#playservicesleaderboard)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|collection|[PlayServicesLeaderboardCollection](leaderboards#playservicesleaderboardcollection)|Which collection this variant covers.|
+|time_span|[PlayServicesLeaderboardTimeSpan](leaderboards#playservicesleaderboardtimespan)|Which time span this variant covers.|
+|has_player_info|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether this variant includes the signed-in player's own rank/score,<br>even outside the returned page (see [PlayServicesLeaderboardScore](leaderboards#playservicesleaderboardscore).score_holder).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesLeaderboardScore
+
+A single ranked entry on a leaderboard page.
+
+This struct is referenced by the following functions:
+
+* [play_services_leaderboard_load_player_centered_scores](leaderboards#play_services_leaderboard_load_player_centered_scores)
+* [play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|display_rank|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The rank, formatted for display (localized/formatted per the<br>leaderboard's configuration).|
+|display_score|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The score, formatted for display.|
+|raw_score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The raw score value.|
+|score_tag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The tag submitted alongside this score, if any.|
+|timestamp_millis|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|When this score was submitted, in milliseconds since epoch.|
+|score_holder|[PlayServicesPlayerInfo](player#playservicesplayerinfo)|The player who holds this score. Only<br>present when the requested variant has `has_player_info` set (see<br>[PlayServicesLeaderboardVariant](leaderboards#playservicesleaderboardvariant)).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesScoreReportInfo
+
+The result of a score submission, broken down per time-span bucket - a single submitted score
+is evaluated against all three simultaneously.
+
+This struct is referenced by the following functions:
+
+* [play_services_leaderboard_submit_score](leaderboards#play_services_leaderboard_submit_score)
+* [play_services_leaderboard_submit_score_with_tag](leaderboards#play_services_leaderboard_submit_score_with_tag)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|daily|[PlayServicesScoreSubmission](leaderboards#playservicesscoresubmission)|The daily bucket's outcome.|
+|weekly|[PlayServicesScoreSubmission](leaderboards#playservicesscoresubmission)|The weekly bucket's outcome.|
+|all_time|[PlayServicesScoreSubmission](leaderboards#playservicesscoresubmission)|The all-time bucket's outcome.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PlayServicesLeaderboard
+
+A leaderboard's own metadata, returned alongside a page of scores.
+
+This struct is referenced by the following functions:
+
+* [play_services_leaderboard_load_player_centered_scores](leaderboards#play_services_leaderboard_load_player_centered_scores)
+* [play_services_leaderboard_load_top_scores](leaderboards#play_services_leaderboard_load_top_scores)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|leaderboard_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The leaderboard's unique ID.|
+|display_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The leaderboard's display name.|
+|score_order|[PlayServicesLeaderboardScoreOrder](leaderboards#playservicesleaderboardscoreorder)|Whether smaller or larger raw scores<br>rank better on this leaderboard.|
+|variants|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [PlayServicesLeaderboardVariant](leaderboards#playservicesleaderboardvariant)|Every collection/time-span variant<br>this leaderboard supports.|
+
+<br>
+
+
+---

@@ -2,13 +2,13 @@
 
 # **Utilities**
 
-This modules provides the user with some utility functions.
+Helper functions for working with data returned by other modules.
 
 ## Functions
 
-The following functions are provided for helping with development:
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [GooglePlayServices_UriToPath](utilities#googleplayservices_uritopath)
+* [play_services_uri_to_path](utilities#play_services_uri_to_path)
 
 <br>
 
@@ -16,67 +16,63 @@ The following functions are provided for helping with development:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# GooglePlayServices_UriToPath
+# play_services_uri_to_path
 
-Some of the functions callbacks in this API return URIs (unique resource identifiers). However if you need to open these files or load them as images (using the [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) function) it is necessary to convert these URIs into paths. This function requests the Google Play Services API for the path to a given URI.
+Downloads and converts a Play Games image URI (as returned in `icon_image_uri`,
+`hi_res_image_uri`, `cover_image_uri`, etc. throughout this extension) into a local file path,
+suitable for loading with [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm). The image is fetched from the network if not
+already cached and written to a temporary PNG file.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> GooglePlayServices_UriToPath(uri)
+> play_services_uri_to_path(uri, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|uri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI to get the path from.|
-
-<br>
-
- <br>
+|uri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The image URI to resolve, as returned by another function in this extension.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the download/conversion completes.|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> [PlayServicesError](general#playserviceserror)
+
+[PlayServicesError](general#playserviceserror).Ok if the request was accepted,
+[PlayServicesError](general#playserviceserror).ActivityNull otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once, when the download completes, fails, or times out (after 30 seconds).
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"GooglePlayServices_UriToPath"`|
-|success|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the function request succeeded.|
-|ind|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The id of the request this callback refers to.|
-|path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The path to the resource.|
+|status|[PlayServicesResult](general#playservicesresult)|The conversion's outcome.|
+|path|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The local file path to the downloaded image. Only present on success.|
 
 <br>
 
 **Example:**
 
 ```gml
-var request = GooglePlayServices_UriToPath(uri)
-```
-The code sample above save the identifier that can be used inside [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-```gml
-if(async_load[? "type"] == "GooglePlayServices_UriToPath")
-if(async_load[?"ind"] == request)
+play_services_uri_to_path(_player.icon_image_uri, function(_status, _path = undefined)
 {
-    if(!async_load[?"success"])
-       exit
-
-    sprite = sprite_add(async_load[?"path"], 0, 0, 0, 0, 0);
-}
+    if (_status.success)
+        icon_sprite = sprite_add(_path, 1, false, false, 0, 0);
+});
 ```
-The code above matches the response against the correct event type and request identifier (ind) . And loads the resolved path as a sprite using the [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) function.
 
 <br>
 
-<br>
+
+---
